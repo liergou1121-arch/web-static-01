@@ -1155,10 +1155,10 @@
  #header_entry .product-panel-grid a{min-height:65px;padding:9px 8px}
 }
 /* Wide three-column product-demo disclosure. Native toggle/hover behavior stays unchanged. */
-#header_entry .demo-panel-wrap{width:min(750px,calc(100vw - 208px))}
-#header_entry .demo-panel{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.78fr);gap:0;padding:22px 20px}
+#header_entry .demo-panel-wrap{width:min(640px,calc(100vw - 208px))}
+#header_entry .demo-panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(146px,.75fr);gap:0;padding:22px 20px}
 #header_entry .demo-column{min-width:0}
-#header_entry .demo-column + .demo-column{border-left:1px solid #e5ebf2;padding-left:18px;margin-left:18px}
+#header_entry .demo-column + .demo-column{border-left:1px solid #e5ebf2;padding-left:14px;margin-left:12px}
 #header_entry .demo-column h3{font-size:17px;font-weight:400;line-height:24px;color:#23374e;margin:0 0 15px}
 #header_entry .demo-address-column .demo-info{gap:12px}
 #header_entry .demo-address-column .demo-info>div{display:block}
