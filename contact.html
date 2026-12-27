@@ -76,7 +76,7 @@
   <meta name="twitter:image:alt" content="ORIGINODE 起源节点蓝色品牌标志" />
   <!-- SEO LOGO END -->
 </head>
-<body id="pageTop" class="site-subpage">
+<body id="pageTop" class="site-subpage contact-page">
 <!-- SHARED:header:START -->
   <header class="site-header">
     <div id="header_entry" class="wrapper">
@@ -176,53 +176,129 @@
   </header>
 <!-- SHARED:header:END -->
   <script src="site-shell.js" data-region="header"></script>
-<main>
-<section class="sub-hero"><div class="wrapper"><div class="sub-breadcrumb"><a href="index.html">首页</a> / 联系我们</div><p class="sub-kicker">CONTACT · ORIGINODE</p><h1>与起源星球联系</h1><p>无论是产品咨询、商务合作，还是部署及渠道接入需求，都欢迎与起源节点联系。</p></div></section>
-<section class="sub-content"><div class="wrapper"><div class="sub-section-head"><h2>联系我们的方式</h2><p>广州起源节点科技有限公司 · ORIGINODE</p></div><div class="sub-grid">
-<article class="sub-card"><span class="sub-number">01 / EMAIL</span><h3>企业咨询邮箱</h3><p>产品功能、企业版咨询及商务合作。</p><a href="mailto:contact@originode.cn">contact@originode.cn</a></article>
-<article class="sub-card"><span class="sub-number">02 / OFFICIAL</span><h3>官方联系入口</h3><p>访问起源节点官方网站的联系我们页面，选择适合的沟通方式。</p><a class="sub-btn" href="https://originode.cn/contact.html" target="_blank" rel="noopener noreferrer">前往官方联系页 →</a></article>
-<article class="sub-card"><span class="sub-number">03 / DEMO</span><h3>起源星球产品演示</h3><p>体验产品，了解实际业务场景及使用流程。</p><a class="sub-btn" href="https://demo.originode.cn/" target="_blank" rel="noopener noreferrer">查看产品演示 →</a></article>
-</div></div></section>
-<section class="sub-content contact-scan-section" aria-labelledby="contactScanTitle">
-  <div class="wrapper">
-    <div class="sub-section-head"><h2 id="contactScanTitle">扫码咨询</h2><p>获取产品咨询与企业合作沟通入口</p></div>
-    <div class="contact-scan-grid">
-      <article class="contact-scan-card">
-        <div class="contact-scan-copy"><p class="sub-kicker">WECHAT</p><h3>微信咨询</h3><p>扫描二维码联系，了解企业版功能、产品演示及部署方案。</p><span class="contact-scan-note">点击二维码可查看原图</span></div>
-        <a class="contact-scan-code" href="wechat-consult-qr.jpeg" target="_blank" rel="noopener noreferrer" aria-label="放大微信咨询二维码"><img src="wechat-consult-qr.jpeg" alt="微信咨询二维码" width="611" height="612" /></a>
-      </article>
-      <article class="contact-scan-card">
-        <div class="contact-scan-copy"><p class="sub-kicker">WECHAT WORK</p><h3>企业微信</h3><p>企业微信咨询入口预留，二维码待提供。</p></div>
-        <div class="contact-scan-code contact-scan-placeholder" aria-label="企业微信二维码待提供"><span>企业微信二维码<br>待提供</span></div>
-      </article>
+<main class="contact-main">
+  <section class="sub-hero contact-hero" aria-labelledby="contactTitle">
+    <div class="wrapper contact-hero-inner">
+      <div class="contact-hero-copy">
+        <div class="sub-breadcrumb"><a href="index.html">首页</a> / 联系我们</div>
+        <p class="sub-kicker">CONTACT · ORIGINODE</p>
+        <h1 id="contactTitle">与起源星球联系</h1>
+        <p>无论是产品咨询、商务合作，还是部署及渠道接入需求，都欢迎与起源节点联系。</p>
+      </div>
+      <div class="contact-hero-art" aria-hidden="true">
+        <span class="contact-hero-watermark">CONTACT</span><span class="contact-orbit orbit-one"></span><span class="contact-orbit orbit-two"></span>
+        <img src="originode-header-logo-blue.png" alt="" width="512" height="414" />
+      </div>
     </div>
-  </div>
-</section>
-<section class="sub-content contact-social-section" aria-labelledby="contactSocialTitle">
-  <div class="wrapper">
-    <div class="sub-section-head"><h2 id="contactSocialTitle">关注我们</h2><p>社交媒体与微信公众号</p></div>
-    <div class="contact-social-grid">
-      <article class="contact-social-card" data-social-platform="douyin">
+  </section>
+  <section class="contact-hub-section" aria-labelledby="contactWaysTitle">
+    <div class="wrapper">
+      <div class="contact-section-heading"><p class="sub-kicker">GET IN TOUCH</p><h2 id="contactWaysTitle">联系我们的方式</h2><p>广州起源节点科技有限公司 · ORIGINODE</p></div>
+      <div class="contact-hub">
+        <div class="contact-hub-info">
+          <h3>商务与产品咨询</h3>
+          <p class="contact-hub-intro">了解企业版功能、部署和渠道接入方案，选择适合您的沟通方式。</p>
+          <div class="contact-email-group">
+            <span class="contact-detail-label">企业咨询邮箱</span>
+            <div class="contact-email-line"><a id="contactEmail" href="mailto:contact@originode.cn">contact@originode.cn</a><button class="contact-copy-btn" id="copyContactEmail" type="button">复制邮箱</button></div>
+            <span id="contactCopyStatus" class="contact-copy-status" role="status" aria-live="polite"></span>
+          </div>
+          <div class="contact-hub-links">
+            <a class="sub-btn" href="mailto:contact@originode.cn?subject=%E8%B5%B7%E6%BA%90%E6%98%9F%E7%90%83%E4%BC%81%E4%B8%9A%E7%89%88%E5%92%A8%E8%AF%A2">撰写咨询邮件 →</a>
+            <a class="sub-btn secondary" href="https://demo.originode.cn/" target="_blank" rel="noopener noreferrer">查看产品演示 →</a>
+          </div>
+          <a class="contact-official-link" href="https://originode.cn/contact.html" target="_blank" rel="noopener noreferrer">前往起源节点官方联系页 ↗</a>
+          <p class="contact-email-note">邮件由您确认后发送。</p>
+        </div>
+        <div class="contact-hub-qr" aria-labelledby="contactScanTitle">
+          <h3 id="contactScanTitle">扫码咨询</h3>
+          <p>获取产品咨询与企业合作沟通入口。</p>
+          <div class="contact-qr-pair">
+            <article class="contact-qr-option">
+              <a class="contact-qr-frame" id="contactQrOpen" href="wechat-consult-qr.jpeg" target="_blank" rel="noopener noreferrer" aria-label="放大微信咨询二维码"><img src="wechat-consult-qr.jpeg" alt="微信咨询二维码" width="611" height="612" /></a>
+              <h4>微信咨询</h4><p>扫码或点击查看原图</p>
+            </article>
+            <article class="contact-qr-option">
+              <div class="contact-qr-frame contact-qr-pending" aria-label="企业微信二维码待提供"><span>企业微信二维码<br>待提供</span></div>
+              <h4>企业微信</h4><p>二维码待提供</p>
+            </article>
+          </div>
+        </div>
+        <div class="contact-hub-notes"><h3>准备您的企业需求</h3><p>通过邮箱或微信联系时，可简要说明业务方向、部署需求或希望了解的功能。</p><ul class="contact-topic-list"><li>企业版功能与套餐方案</li><li>代充放单、餐饮代下及卡券交易</li><li>独立部署、多端接入与渠道对接</li><li>商务合作和其他产品问题</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="contact-social-directory" aria-labelledby="contactSocialTitle">
+    <div class="wrapper">
+      <div class="contact-section-heading"><p class="sub-kicker">SOCIAL MEDIA</p><h2 id="contactSocialTitle">关注我们</h2><p>社交媒体与微信公众号</p></div>
+      <div class="contact-social-list">
+        <article class="contact-social-row" data-social-platform="douyin">
         <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M19 5v15a6 6 0 1 1-6-6M19 5c0 5 3 8 8 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>抖音</h3></div>
         <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div></dl>
       </article>
-      <article class="contact-social-card" data-social-platform="bilibili">
+        <article class="contact-social-row" data-social-platform="bilibili">
         <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M10 4l5 6m7-6l-5 6M7 11h18a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19l3-1m9 1l-3-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>哔哩哔哩（B站）</h3></div>
         <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div></dl>
       </article>
-      <article class="contact-social-card" data-social-platform="x">
+        <article class="contact-social-row" data-social-platform="x">
         <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M5 5h7l15 22h-7L5 5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M26 5 7 27" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><h3>X</h3></div>
         <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div></dl>
       </article>
-      <article class="contact-social-card" data-social-platform="wechat-official">
+        <article class="contact-social-row" data-social-platform="wechat-official">
         <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M3 13c0-5 4-8 10-8s10 3 10 8-4 8-10 8H9l-5 3 1-5a7 7 0 0 1-2-6Z" stroke="currentColor" stroke-width="2"/><path d="M21 17c5 0 8 3 8 6s-3 6-8 6l-4-2h-2m-6-14h3m4 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>微信公众号</h3></div>
         <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div><div><dt>公众号二维码</dt><dd data-social-qr>二维码待提供</dd></div></dl>
       </article>
+      </div>
     </div>
-  </div>
-</section>
-<section class="sub-content tinted"><div class="wrapper"><div class="contact-panel"><div><p class="sub-kicker">BUSINESS CONSULTATION</p><h2>准备您的企业需求</h2><p>通过邮箱联系时，可以简要说明您的业务方向、部署需求和希望了解的功能，以便沟通。</p><p style="margin-top:20px"><a class="sub-btn" href="mailto:contact@originode.cn?subject=%E8%B5%B7%E6%BA%90%E6%98%9F%E7%90%83%E4%BC%81%E4%B8%9A%E7%89%88%E5%92%A8%E8%AF%A2">撰写咨询邮件 →</a></p><p style="margin-top:12px;font-size:13px">点击将打开您的邮件应用，邮件由您确认后发送。</p></div><div><h2>可咨询的内容</h2><ul class="contact-questions"><li>企业版功能与套餐方案</li><li>代充放单、餐饮代下及卡券交易</li><li>独立部署、多端接入与渠道对接</li><li>商务合作和其他产品相关问题</li></ul></div></div></div></section>
-<section class="sub-callout"><div class="wrapper"><div><h2>了解起源星球企业版</h2><p>查看功能及套餐价格，找到适合您的数字交易方案。</p></div><a class="sub-btn secondary" href="pricing.html">查看套餐价格 →</a></div></section></main>
+  </section>
+  <section class="sub-callout"><div class="wrapper"><div><h2>了解起源星球企业版</h2><p>查看功能及套餐价格，找到适合您的数字交易方案。</p></div><a class="sub-btn secondary" href="pricing.html">查看套餐价格 →</a></div></section>
+  <dialog id="contactQrDialog" class="contact-qr-dialog" aria-labelledby="contactQrDialogTitle">
+    <div class="contact-dialog-inner">
+      <div class="contact-dialog-heading"><h2 id="contactQrDialogTitle">微信扫码咨询</h2><button id="contactQrClose" type="button" aria-label="关闭二维码">×</button></div>
+      <img src="wechat-consult-qr.jpeg" alt="微信咨询二维码原图" width="611" height="612" />
+      <p>扫描二维码联系，或关闭后继续浏览。</p>
+    </div>
+  </dialog>
+</main>
+<script>
+(() => {
+  const copyButton = document.getElementById("copyContactEmail");
+  const email = document.getElementById("contactEmail");
+  const status = document.getElementById("contactCopyStatus");
+  const open = document.getElementById("contactQrOpen");
+  const dialog = document.getElementById("contactQrDialog");
+  const close = document.getElementById("contactQrClose");
+  copyButton.addEventListener("click", async () => {
+    const value = email.textContent.trim();
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(value); copied = true; } catch (_) {}
+    }
+    if (!copied) {
+      const field = document.createElement("textarea");
+      field.value=value; field.setAttribute("readonly",""); field.style.position="fixed"; field.style.opacity="0";
+      document.body.append(field); field.select();
+      try { copied = document.execCommand("copy"); } catch (_) {}
+      field.remove(); copyButton.focus();
+    }
+    if (copied) status.textContent="邮箱已复制";
+    else {
+      if (window.getSelection && document.createRange) {
+        const range=document.createRange();range.selectNodeContents(email);
+        const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+      }
+      status.textContent="请手动复制邮箱";
+    }
+  });
+  if (dialog && typeof dialog.showModal === "function") {
+    open.addEventListener("click", event => { event.preventDefault(); dialog.showModal(); });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => open.focus());
+  }
+})();
+</script>
+
 <!-- SHARED:footer:START -->
   <footer class="wm-footer" id="footer" aria-label="起源星球页脚">
     <div class="wrapper wm-footer-inner">
