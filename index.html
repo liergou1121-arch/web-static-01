@@ -121,7 +121,20 @@
         <li class="nav-item"><a href="about.html">关于我们</a></li>
       </ul>
       <div class="nav-right">
-        <a class="login-btn" href="https://b.originode.cn/m/" target="_blank" rel="noopener noreferrer">产品演示</a>
+        <details class="demo-menu" data-demo data-demo-account="" data-demo-password="">
+          <summary class="login-btn" aria-controls="productDemoPanel">产品演示</summary>
+          <div class="demo-panel-wrap" id="productDemoPanel">
+            <section class="demo-panel" aria-label="产品演示信息">
+              <h3>产品演示</h3>
+              <dl class="demo-info">
+                <div><dt>演示站地址</dt><dd><a class="demo-address" href="https://b.originode.cn/m/" target="_blank" rel="noopener noreferrer">https://b.originode.cn/m/</a></dd></div>
+                <div><dt>演示账号</dt><dd><span class="demo-value" data-demo-field="account">待配置</span></dd></div>
+                <div><dt>演示密码</dt><dd><span class="demo-value" data-demo-field="password">待配置</span></dd></div>
+              </dl>
+              <a class="demo-enter" href="https://b.originode.cn/m/" target="_blank" rel="noopener noreferrer">进入演示站 →</a>
+            </section>
+          </div>
+        </details>
         <a class="reg-btn" href="contact.html">企业版咨询</a>
       </div>
     </div>

@@ -20,14 +20,48 @@ logic = r"""(() => {
       else a.removeAttribute("aria-current");
     });
   };
-  document.addEventListener("DOMContentLoaded", applyCurrent, { once: true });
+  const bindDemo = () => {
+    const menu = document.querySelector("[data-demo]");
+    if (!menu || menu.dataset.demoBound === "true") return;
+    menu.dataset.demoBound = "true";
+    const summary = menu.querySelector("summary");
+    for (const field of ["account", "password"]) {
+      const value = menu.dataset[field === "account" ? "demoAccount" : "demoPassword"];
+      const target = menu.querySelector('[data-demo-field="' + field + '"]');
+      if (target && value && value.trim()) {
+        target.textContent = value;
+        target.dataset.configured = "true";
+      }
+    }
+    menu.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") menu.open = true;
+    });
+    menu.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) menu.open = false;
+    });
+    menu.addEventListener("focusin", event => {
+      if (event.target === summary && summary.matches(":focus-visible")) menu.open = true;
+    });
+    menu.addEventListener("focusout", event => {
+      if (!event.relatedTarget || !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.open) {
+        event.preventDefault(); summary.focus(); menu.open = false;
+      }
+    });
+    document.addEventListener("pointerdown", event => {
+      if (menu.isConnected && !menu.contains(event.target)) menu.open = false;
+    });
+  };
+  document.addEventListener("DOMContentLoaded", () => { applyCurrent(); bindDemo(); }, { once: true });
   // On an HTTP server, use the actual HTML fragments directly; fallback stays if unavailable.
   if (/^https?:$/.test(location.protocol)) {
     fetch(key + ".html").then(res => { if (!res.ok) throw new Error("fragment unavailable"); return res.text(); })
       .then(markup => {
         if (markup.trim() === fallback.trim()) return;
         const target = document.querySelector(key === "header" ? ".site-header" : "#footer");
-        if (target) { target.outerHTML = markup; applyCurrent(); }
+        if (target) { target.outerHTML = markup; applyCurrent(); bindDemo(); }
       }).catch(() => {});
   }
 })();"""

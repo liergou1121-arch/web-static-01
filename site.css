@@ -1049,3 +1049,32 @@
  .site-subpage.news-detail-page .article-image{margin:24px 0 30px}
  .site-subpage.news-detail-page .news-detail-nav{gap:18px}
 }
+
+/* Product demo disclosure: native details for touch/keyboard, hover enhancement. */
+#header_entry .demo-menu{position:relative;flex:none;white-space:normal}
+#header_entry .demo-menu>summary{list-style:none;font-family:inherit;font-weight:400;white-space:nowrap}
+#header_entry .demo-menu>summary::-webkit-details-marker{display:none}
+#header_entry .demo-menu>summary:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+#header_entry .demo-menu[open]>summary{color:var(--primary-hover);border-color:#bad3f5;background:var(--primary-soft)}
+#header_entry .demo-panel-wrap{position:absolute;z-index:230;top:100%;right:0;padding-top:9px;width:320px}
+#header_entry .demo-panel{background:#fff;border:1px solid #e0e7ef;border-radius:var(--radius-card);box-shadow:0 12px 32px rgba(15,38,78,.12);padding:20px;color:#26384f}
+#header_entry .demo-panel h3{font-size:18px;font-weight:400;line-height:26px;margin-bottom:17px}
+#header_entry .demo-info{display:grid;gap:12px}
+#header_entry .demo-info>div{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:7px}
+#header_entry .demo-info dt{color:#63758b;font-size:13px;line-height:22px;font-weight:400}
+#header_entry .demo-info dd{margin:0;min-width:0;font-size:13px;line-height:20px;font-weight:400}
+#header_entry .demo-address{color:var(--primary);overflow-wrap:anywhere}
+#header_entry .demo-address:hover{text-decoration:underline}
+#header_entry .demo-value{display:block;min-height:32px;padding:6px 9px;border:1px solid #e2e8f1;border-radius:2px;background:#f9fbfd;color:#8a97a8;overflow-wrap:anywhere}
+#header_entry .demo-value[data-configured="true"]{color:#26384f}
+#header_entry .demo-enter{display:flex;justify-content:center;align-items:center;min-height:38px;padding:7px 12px;margin-top:19px;background:var(--primary);color:#fff;border-radius:var(--radius-button);font-size:14px;font-weight:400}
+#header_entry .demo-enter:hover{background:var(--primary-hover)}
+@media(max-width:900px){
+ #header_entry .demo-menu{position:static}
+ #header_entry .demo-panel-wrap{top:44px;right:24px;width:min(320px,calc(100vw - 48px));padding-top:8px}
+}
+@media(max-width:420px){
+ #header_entry .demo-panel-wrap{top:39px}
+ #header_entry .demo-panel{padding:16px}
+ #header_entry .demo-info>div{grid-template-columns:68px minmax(0,1fr);gap:5px}
+}
