@@ -22,9 +22,12 @@
       <ul class="nav-menu">
         <li class="nav-item"><a href="index.html#homeBanner">首页</a></li>
         <li class="nav-item product-menu-item">
-          <details class="product-menu" data-product-menu>
-            <summary class="product-menu-trigger" aria-controls="productFeaturesPanel">产品功能 <span class="product-menu-arrow" aria-hidden="true"></span></summary>
-            <div class="product-panel-wrap" id="productFeaturesPanel">
+          <div class="product-menu" data-product-menu data-open="false">
+            <div class="product-menu-trigger">
+              <a class="product-menu-link" href="features.html">产品功能</a>
+              <button class="product-menu-toggle" type="button" aria-label="展开产品功能菜单" aria-controls="productFeaturesPanel" aria-expanded="false"><span class="product-menu-arrow" aria-hidden="true"></span></button>
+            </div>
+            <div class="product-panel-wrap" id="productFeaturesPanel" hidden>
               <nav class="product-panel" aria-label="产品功能分类">
                 <div class="product-overview">
                   <img src="originode-header-logo-blue.png" alt="" width="512" height="414" />
@@ -56,7 +59,7 @@
                 </section>
               </nav>
             </div>
-          </details>
+          </div>
         </li>
         <li class="nav-item"><a href="pricing.html">套餐价格</a></li>
         <li class="nav-item"><a href="contact.html">联系我们</a></li>

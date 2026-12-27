@@ -14,11 +14,25 @@ logic = r"""(() => {
   if (!document.querySelector(shellSelector)) document.write(fallback);
   const applyCurrent = () => {
     const file = location.pathname.split("/").pop() || "index.html";
-    document.querySelectorAll(".nav-menu a").forEach(a => {
+    document.querySelectorAll(".nav-menu > .nav-item > a, .product-menu-link").forEach(a => {
       const href = a.getAttribute("href");
       if (href === file || (file.startsWith("news-") && href === "news.html") || (file === "index.html" && href === "index.html#homeBanner")) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+  };
+  const setProductOpen = (menu, open) => {
+    if (!menu) return;
+    const toggle = menu.querySelector(".product-menu-toggle");
+    const panel = menu.querySelector(".product-panel-wrap");
+    if (!toggle || !panel) return;
+    menu.dataset.open = String(open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "收起产品功能菜单" : "展开产品功能菜单");
+    panel.hidden = !open;
+    if (open) {
+      const demo = document.querySelector("[data-demo]");
+      if (demo) demo.open = false;
+    }
   };
   const bindDemo = () => {
     const menu = document.querySelector("[data-demo]");
@@ -34,7 +48,7 @@ logic = r"""(() => {
       }
     }
     menu.addEventListener("toggle", () => {
-      if (menu.open) { const product = document.querySelector("[data-product-menu]"); if (product) product.open = false; }
+      if (menu.open) { const product = document.querySelector("[data-product-menu]"); setProductOpen(product, false); }
     });
     menu.addEventListener("pointerenter", event => {
       if (event.pointerType === "mouse") menu.open = true;
@@ -61,31 +75,31 @@ logic = r"""(() => {
     const menu = document.querySelector("[data-product-menu]");
     if (!menu || menu.dataset.productBound === "true") return;
     menu.dataset.productBound = "true";
-    const summary = menu.querySelector("summary");
-    const file = location.pathname.split("/").pop() || "index.html";
-    if (file === "features.html") summary.dataset.current = "true";
+    const link = menu.querySelector(".product-menu-link");
+    const toggle = menu.querySelector(".product-menu-toggle");
+    if (!link || !toggle) return;
+    const isOpen = () => menu.dataset.open === "true";
+    const setOpen = open => setProductOpen(menu, open);
+    toggle.addEventListener("click", () => setOpen(!isOpen()));
     menu.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse") menu.open = true;
+      if (event.pointerType === "mouse") setOpen(true);
     });
     menu.addEventListener("pointerleave", event => {
-      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) menu.open = false;
+      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) setOpen(false);
     });
     menu.addEventListener("focusin", event => {
-      if (event.target === summary && summary.matches(":focus-visible")) menu.open = true;
+      if (event.target === link && link.matches(":focus-visible")) setOpen(true);
     });
     menu.addEventListener("focusout", event => {
-      if (!event.relatedTarget || !menu.contains(event.relatedTarget)) menu.open = false;
+      if (!event.relatedTarget || !menu.contains(event.relatedTarget)) setOpen(false);
     });
     menu.addEventListener("keydown", event => {
-      if (event.key === "Escape" && menu.open) {
-        event.preventDefault(); summary.focus(); menu.open = false;
+      if (event.key === "Escape" && isOpen()) {
+        event.preventDefault(); toggle.focus(); setOpen(false);
       }
     });
-    menu.addEventListener("toggle", () => {
-      if (menu.open) { const demo = document.querySelector("[data-demo]"); if (demo) demo.open = false; }
-    });
     document.addEventListener("pointerdown", event => {
-      if (menu.isConnected && !menu.contains(event.target)) menu.open = false;
+      if (menu.isConnected && !menu.contains(event.target)) setOpen(false);
     });
   };
   document.addEventListener("DOMContentLoaded", () => { applyCurrent(); bindDemo(); bindProduct(); }, { once: true });
