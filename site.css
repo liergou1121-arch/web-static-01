@@ -1067,8 +1067,6 @@
 #header_entry .demo-address:hover{text-decoration:underline}
 #header_entry .demo-value{display:block;min-height:32px;padding:6px 9px;border:1px solid #e2e8f1;border-radius:2px;background:#f9fbfd;color:#8a97a8;overflow-wrap:anywhere}
 #header_entry .demo-value[data-configured="true"]{color:#26384f;user-select:all;cursor:text}
-#header_entry .demo-enter{display:flex;justify-content:center;align-items:center;min-height:38px;padding:7px 12px;margin-top:19px;background:var(--primary);color:#fff;border-radius:var(--radius-button);font-size:14px;font-weight:400}
-#header_entry .demo-enter:hover{background:var(--primary-hover)}
 @media(max-width:900px){
  #header_entry .demo-menu{position:static}
  #header_entry .demo-panel-wrap{top:44px;right:24px;width:min(320px,calc(100vw - 48px));padding-top:8px}
