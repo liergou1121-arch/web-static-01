@@ -13,10 +13,14 @@ logic = r"""(() => {
   const shellSelector = key === "header" ? ".site-header" : "#footer";
   if (!document.querySelector(shellSelector)) document.write(fallback);
   const applyCurrent = () => {
+    // Published pages link to the clean site root; direct file previews use the HTML file.
+    document.querySelectorAll("[data-home-link]").forEach(a => {
+      a.setAttribute("href", location.protocol === "file:" ? "index.html" : "./");
+    });
     const file = location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".nav-menu > .nav-item > a, .product-menu-link").forEach(a => {
       const href = a.getAttribute("href");
-      if (href === file || (file.startsWith("news-") && href === "news.html") || (file === "index.html" && href === "index.html#homeBanner")) a.setAttribute("aria-current", "page");
+      if (href === file || (file.startsWith("news-") && href === "news.html") || (file === "index.html" && href === "./")) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   };
