@@ -1,3 +1,9 @@
+User-agent: Baiduspider
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 Sitemap: https://web.qiyos.cn/sitemap.xml

@@ -1086,3 +1086,14 @@
 #header_entry .demo-mini-placeholder{display:flex;align-items:center;justify-content:center;width:112px;height:112px;flex:none;background:#f9fbfd;border:1px dashed #cdd7e3;border-radius:4px;color:#8a97a8;font-size:12px;font-weight:400;text-align:center;line-height:1.5;padding:9px}
 #header_entry .demo-mini img{display:block;flex:none;width:112px;height:112px;object-fit:contain;background:#fff;border-radius:4px}
 @media(max-width:900px){#header_entry .demo-panel{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}}
+
+/* Static, readable answer sections and product-guide links. */
+.site-subpage .seo-faq .wrapper,.site-subpage .news-practical-guides .wrapper{max-width:1480px}
+.site-subpage .seo-faq-list,.site-subpage .guide-link-list{max-width:1080px;margin:0 auto}
+.site-subpage .seo-faq-list article,.site-subpage .guide-link-list li{padding:24px 0;border-bottom:1px solid #e1e8f0;list-style:none}
+.site-subpage .seo-faq-list h3,.site-subpage .guide-link-list a{font-size:21px;font-weight:400;line-height:1.55;color:#152e4d;display:block;margin-bottom:10px}
+.site-subpage .seo-faq-list p,.site-subpage .guide-link-list p{font-size:16px;font-weight:400;color:#586b82;line-height:1.85}
+.site-subpage .guide-link-list a:hover{color:var(--primary);text-decoration:underline;text-underline-offset:4px}
+.site-subpage .guide-link-list time{display:block;font-size:13px;color:#8995a3;margin-top:12px}
+.site-subpage .article-guide-section h2{font-size:23px;font-weight:400;color:#183b60;line-height:1.45;margin:30px 0 13px}
+@media(max-width:600px){.site-subpage .seo-faq-list article,.site-subpage .guide-link-list li{padding:18px 0}.site-subpage .seo-faq-list h3,.site-subpage .guide-link-list a,.site-subpage .article-guide-section h2{font-size:19px}}

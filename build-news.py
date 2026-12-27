@@ -31,7 +31,7 @@ for i,a in enumerate(details):
     head=head.replace('  <meta name="robots" content="noindex,follow" />\n',"")
     category=cats[a["category"]]
     nav="".join('<a href="news-'+esc(details[j]["id"])+'.html">'+label+'：'+esc(details[j]["title"])+'</a>' for j,label in [(i-1,"上一篇"),(i+1,"下一篇")] if 0<=j<len(details))
-    main='<main class="news-detail-main"><section class="sub-hero news-detail-hero"><div class="wrapper"><div class="sub-breadcrumb"><a href="index.html">首页</a> / <a href="news.html">新闻动态</a> / <a href="'+category+'">'+esc(a["category"])+'</a> / 详情</div><a class="sub-kicker" href="'+category+'">'+esc(a["category"])+'</a><h1>'+esc(a["title"])+'</h1><p>'+esc(a["dateLabel"])+' · <time datetime="'+esc(a["date"])+'">'+esc(a["date"].replace("-","."))+'</time></p></div></section><section class="sub-content"><div class="wrapper"><article class="news-detail-article"><p class="article-summary">'+esc(a["summary"])+'</p>'+''.join(image_markup(img) for img in a.get("images",[]))+''.join('<p>'+esc(p)+'</p>' for p in a["paragraphs"])+'<a class="sub-btn secondary" href="'+esc(a["link"])+'">'+esc(a["linkLabel"])+' →</a></article><nav class="news-detail-nav" aria-label="新闻详情导航"><a class="sub-btn secondary" href="news.html">← 返回资讯列表</a><div id="articleNeighbors">'+nav+'</div></nav></div></section></main>'
+    main='<main class="news-detail-main"><section class="sub-hero news-detail-hero"><div class="wrapper"><div class="sub-breadcrumb"><a href="index.html">首页</a> / <a href="news.html">新闻动态</a> / <a href="'+category+'">'+esc(a["category"])+'</a> / 详情</div><a class="sub-kicker" href="'+category+'">'+esc(a["category"])+'</a><h1>'+esc(a["title"])+'</h1><p>'+esc(a["dateLabel"])+' · <time datetime="'+esc(a["date"])+'">'+esc(a["date"].replace("-","."))+'</time></p></div></section><section class="sub-content"><div class="wrapper"><article class="news-detail-article"><p class="article-summary">'+esc(a["summary"])+'</p>'+''.join(image_markup(img) for img in a.get("images",[]))+''.join('<p>'+esc(p)+'</p>' for p in a["paragraphs"])+''.join('<section class="article-guide-section"><h2>'+esc(section["title"])+'</h2><p>'+esc(section["paragraph"])+'</p></section>' for section in a.get("sections",[]))+'<a class="sub-btn secondary" href="'+esc(a["link"])+'">'+esc(a["linkLabel"])+' →</a></article><nav class="news-detail-nav" aria-label="新闻详情导航"><a class="sub-btn secondary" href="news.html">← 返回资讯列表</a><div id="articleNeighbors">'+nav+'</div></nav></div></section></main>'
     (root/("news-"+a["id"]+".html")).write_text(head+main+post)
 
 # Pre-render each category from the same ordered data so newly added entries are
@@ -56,6 +56,15 @@ for category,filename in cats.items():
     contents,count=re.subn(r'<ul class="category-list" data-news-category="'+re.escape(category)+r'">.*?</ul>',lambda _:markup,contents,count=1,flags=re.S)
     if count!=1:raise RuntimeError("Category list missing: "+filename)
     p.write_text(contents)
+
+# Product-guide answers on the main news page: real crawlable article links.
+p=root/"news.html"
+contents=p.read_text()
+guide_rows="".join('<li><a href="news-'+esc(a["id"])+'.html">'+esc(a["title"])+'</a><p>'+esc(a["summary"])+'</p><time datetime="'+esc(a["date"])+'">'+esc(a["date"].replace("-","."))+'</time></li>' for a in articles if a.get("guideFeature") and a.get("detail"))
+markup='<!-- GUIDE LINKS START -->\n<section class="sub-content news-practical-guides" aria-label="实用产品指南"><div class="wrapper"><div class="sub-section-head"><h2>实用产品指南</h2><p>围绕企业接单平台选型和实际业务管理的常见问题</p></div><ul class="guide-link-list">'+guide_rows+'</ul><div class="planet-news-more"><a href="news-guides.html">查看全部产品指南 →</a></div></div></section>\n<!-- GUIDE LINKS END -->'
+contents,count=re.subn(r"<!-- GUIDE LINKS START -->.*?<!-- GUIDE LINKS END -->",lambda _:markup,contents,count=1,flags=re.S)
+if count!=1:raise RuntimeError("Missing product guide block")
+p.write_text(contents)
 
 # Refresh logo, canonical and rich metadata after generating article pages.
 import subprocess,sys

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>新闻资讯详情 - 起源星球</title>
+  <title>接单系统新闻资讯详情 - 起源星球</title>
   <meta name="robots" content="noindex,follow" />
-  <meta name="description" content="起源星球新闻详情入口，提供产品发布、企业版咨询及独立部署和多端接入相关资讯。" />
+  <meta name="description" content="起源星球资讯详情入口，了解产品发布、企业接单管理方案及独立部署与多端接入相关内容。" />
   <script>
     // Disable native saved-position restoration for the lifetime of this document.
     (() => {
@@ -54,14 +54,15 @@
   </script>
   <link rel="stylesheet" href="site.css" />
   <!-- SEO LOGO START -->
+  <meta name="keywords" content="起源星球新闻,接单管理系统资讯,企业接单系统方案" />
   <link rel="canonical" href="https://web.qiyos.cn/news-detail.html" />
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=7da5761c1b92" sizes="16x16 32x32 48x48 64x64" />
   <link rel="icon" type="image/png" href="originode-header-logo-blue.png" sizes="512x414" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:site_name" content="起源星球" />
-  <meta property="og:title" content="新闻资讯详情 - 起源星球" />
-  <meta property="og:description" content="起源星球新闻详情入口，提供产品发布、企业版咨询及独立部署和多端接入相关资讯。" />
+  <meta property="og:title" content="接单系统新闻资讯详情 - 起源星球" />
+  <meta property="og:description" content="起源星球资讯详情入口，了解产品发布、企业接单管理方案及独立部署与多端接入相关内容。" />
   <meta property="og:url" content="https://web.qiyos.cn/news-detail.html" />
   <meta property="og:image" content="https://web.qiyos.cn/originode-header-logo-blue.png" />
   <meta property="og:image:secure_url" content="https://web.qiyos.cn/originode-header-logo-blue.png" />
@@ -70,8 +71,8 @@
   <meta property="og:image:height" content="414" />
   <meta property="og:image:alt" content="ORIGINODE 起源节点蓝色品牌标志" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="新闻资讯详情 - 起源星球" />
-  <meta name="twitter:description" content="起源星球新闻详情入口，提供产品发布、企业版咨询及独立部署和多端接入相关资讯。" />
+  <meta name="twitter:title" content="接单系统新闻资讯详情 - 起源星球" />
+  <meta name="twitter:description" content="起源星球资讯详情入口，了解产品发布、企业接单管理方案及独立部署与多端接入相关内容。" />
   <meta name="twitter:image" content="https://web.qiyos.cn/originode-header-logo-blue.png" />
   <meta name="twitter:image:alt" content="ORIGINODE 起源节点蓝色品牌标志" />
   <!-- SEO LOGO END -->
@@ -170,6 +171,7 @@
  const lead=document.createElement("p");lead.className="article-summary";lead.textContent=item.summary;content.append(lead);
  (item.images || []).forEach(image=>{const figure=window.ORIGIN_NEWS_MEDIA?.figure(image);if(figure)content.append(figure);});
  item.paragraphs.forEach(text=>{const p=document.createElement("p");p.textContent=text;content.append(p);});
+ (item.sections || []).forEach(section=>{const wrap=document.createElement("section");wrap.className="article-guide-section";const h=document.createElement("h2"),p=document.createElement("p");h.textContent=section.title;p.textContent=section.paragraph;wrap.append(h,p);content.append(wrap);});
  const related=document.createElement("a");related.className="sub-btn secondary";related.href=item.link;related.textContent=item.linkLabel+" →";content.append(related);
  [[index-1,"上一篇"],[index+1,"下一篇"]].forEach(([n,label])=>{
   if(!articles[n])return;
