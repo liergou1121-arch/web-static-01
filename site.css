@@ -1452,3 +1452,139 @@
  .mobile-nav-ready #header_entry .site-nav-content{padding-left:16px;padding-right:16px}
 }
 @media(max-width:350px){#homeBanner{--hero-copy-height:210px}}
+
+/* Site-wide mobile polish: preserve all desktop layouts and original image assets. */
+@media(max-width:900px){
+ .site-subpage main,.site-subpage .sub-hero,.site-subpage .sub-content{min-width:0}
+ .site-subpage .sub-breadcrumb{flex-wrap:wrap;row-gap:4px;line-height:1.6;overflow-wrap:anywhere}
+ .site-subpage .sub-breadcrumb a{display:inline-flex;align-items:center;min-height:28px}
+ .site-subpage .sub-btn,.site-subpage .feature-actions a{max-width:100%;white-space:normal;text-align:center}
+ .site-subpage .news-detail-nav>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .site-subpage .news-detail-article{overflow-wrap:anywhere}
+ .site-subpage .news-detail-article img{max-width:100%;height:auto}
+ .mobile-nav-ready #header_entry .site-nav-content{overscroll-behavior-y:contain}
+}
+@media(max-width:560px){
+ .wrapper{padding-left:16px;padding-right:16px}
+ .site-header.mobile-nav-ready #header_entry{padding-left:16px;padding-right:16px}
+ #homeBanner{--hero-frame-width:calc(100vw - 32px)}
+ #homeBanner .slide-inner{width:calc(100% - 32px)}
+ #homeBanner .banner-copy h3{overflow-wrap:anywhere}
+ #aiMarketingSection{padding:39px 0 40px}
+ #deploymentSection,.planet-news-section{padding:39px 0 43px}
+ .planet-editorial-title>h2,.planet-section-head h2,.planet-news-heading h2{font-size:25px;line-height:1.36}
+ #deploymentSection .planet-eco-copy{padding:20px}
+ #deploymentSection .planet-eco-copy h3{font-size:23px;line-height:1.35}
+ #deploymentSection .planet-eco-copy p{font-size:14px;line-height:1.75}
+ #deploymentSection .planet-eco-tags{margin-top:15px;gap:8px 12px}
+ .planet-news-cover{height:clamp(155px,47vw,205px);padding:19px 18px}
+ .planet-news-body,.site-subpage.news-page .planet-news-body{padding:20px 17px}
+ .planet-news-items a,.site-subpage.news-page .planet-news-items a{min-height:40px;align-items:start;gap:8px;font-size:14px;line-height:1.6}
+ .planet-news-item-title{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+ .planet-news-item-date{font-size:11px;flex-basis:33px;min-width:33px}
+ #productPrice .cta-banner-inner{min-height:0;padding:33px 16px;gap:20px}
+ #productPrice .cta-banner-title{font-size:27px;line-height:1.4}
+ #productPrice .planet-consult-desc{font-size:14px;line-height:1.65}
+ #productPrice .planet-consult-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:340px;gap:10px}
+ #productPrice .cta-white-btn,#productPrice .planet-consult-secondary{min-width:0;width:100%;height:46px;padding:0 8px;font-size:14px;white-space:nowrap}
+ .site-subpage .sub-hero{padding:27px 0 34px}
+ .site-subpage .sub-hero h1{font-size:clamp(28px,7.5vw,34px);line-height:1.3;margin-bottom:14px;font-weight:400}
+ .site-subpage .sub-hero p:not(.sub-kicker){font-size:15px;line-height:1.75}
+ .site-subpage .sub-breadcrumb{font-size:12px;margin-bottom:15px}
+ .site-subpage .sub-kicker{font-size:12px;letter-spacing:.075em;margin-bottom:9px}
+ .site-subpage .sub-section-head{margin-bottom:24px}
+ .site-subpage .sub-section-head h2{font-size:26px;line-height:1.35}
+ .site-subpage .sub-section-head p:not(.sub-kicker){font-size:14px;line-height:1.65}
+ .site-subpage .sub-content{padding:36px 0 42px}
+ .site-subpage .sub-card{padding:20px;min-height:0}
+ .site-subpage .sub-card h3{font-size:22px;margin:12px 0 9px}
+ .site-subpage .sub-card p{font-size:15px}
+ .site-subpage .sub-grid{gap:14px}
+ .site-subpage .sub-callout{padding:32px 0}
+ .site-subpage .sub-callout .wrapper{gap:18px}
+ .site-subpage .sub-callout h2{font-size:25px;line-height:1.35}
+ .site-subpage .sub-btn{min-height:44px;padding:10px 18px;font-size:14px}
+ .site-subpage .feature-actions{gap:9px;margin-top:18px;max-width:100%}
+ .site-subpage .feature-hero-layout{gap:20px}
+ .site-subpage .feature-visual-lead{height:clamp(150px,48vw,220px);min-height:0;background-size:auto 100%;background-position:right center}
+ .site-subpage .feature-business-grid{gap:14px}
+ .site-subpage .feature-business-art{width:min(180px,calc(100% - 28px));margin:14px auto 0}
+ .site-subpage .feature-business-copy{padding:18px}
+ .site-subpage .feature-business-copy h3,.site-subpage .feature-deploy h3{font-size:23px;margin:7px 0 10px}
+ .site-subpage .feature-business-copy p,.site-subpage .feature-deploy p{font-size:15px;line-height:1.75}
+ .site-subpage .feature-business-copy a{display:inline-flex;align-items:center;min-height:40px;margin-top:9px}
+ .site-subpage .feature-ops-layout{padding:18px;gap:18px}
+ .site-subpage .feature-ops-list article{padding:16px 0;gap:13px}
+ .site-subpage .feature-ops-list h3{font-size:20px}
+ .site-subpage .feature-deploy>div{min-height:0;padding:20px 20px clamp(145px,calc((100vw - 32px)*.54),245px);background-image:linear-gradient(180deg,#eef5ff 0%,#eef5ff 38%,rgba(238,245,255,.88) 49%,transparent 70%),url("origin-planet-ecosystem-visuals.png");background-position:center,left bottom;background-size:100% 100%,200% auto}
+ .site-subpage .feature-deploy>div:nth-child(2){background-position:center,right bottom}
+ .site-subpage .plan-price,.site-subpage .plan-features{padding:22px 20px;min-width:0}
+ .site-subpage .plan-value{font-size:clamp(54px,14vw,64px);white-space:nowrap;line-height:1.12;margin:16px 0 20px}
+ .site-subpage .plan-price h2{font-size:30px}
+ .site-subpage .plan-feature{padding:9px 12px 10px 14px}
+ .site-subpage .plan-feature h3{font-size:21px}
+ .site-subpage .plan-features{gap:12px}
+ .site-subpage .seo-faq-list h3,.site-subpage .guide-link-list a{font-size:18px;line-height:1.5}
+ .site-subpage .seo-faq-list p,.site-subpage .guide-link-list p{font-size:15px;line-height:1.8}
+ .site-subpage .news-category-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+ .site-subpage .news-category-nav a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 5px;font-size:14px;white-space:normal;text-align:center}
+ .site-subpage.news-page .planet-news-section{padding:35px 0 40px}
+ .site-subpage.news-page .planet-news-cover{height:clamp(160px,46vw,215px);min-height:0}
+ .site-subpage.news-page .planet-news-feature h4{font-size:21px}
+ .site-subpage.news-category-page .category-list-row{gap:7px 12px;align-items:start}
+ .site-subpage.news-category-page .category-list-copy h2{font-size:18px;line-height:1.4}
+ .site-subpage.news-category-page .category-list-copy p{font-size:14px;line-height:1.65}
+ .site-subpage.news-detail-page .news-detail-hero h1{font-size:clamp(27px,7vw,31px);font-weight:400;line-height:1.35}
+ .site-subpage.news-detail-page .news-detail-hero .sub-breadcrumb{margin-bottom:15px}
+ .site-subpage.news-detail-page .news-detail-article{font-size:16px;line-height:1.85}
+ .site-subpage.news-detail-page .news-detail-article p{margin-bottom:20px}
+ .site-subpage.news-detail-page #articleNeighbors a{display:block;min-height:36px}
+ .site-subpage .about-hero-grid,.site-subpage .about-intro{gap:20px}
+ .site-subpage .about-intro h2{font-size:26px}
+ .site-subpage .about-intro p{font-size:15px;line-height:1.85}
+ .site-subpage.contact-page .contact-hero{padding:28px 0 35px}
+ .contact-page .contact-hub-section,.contact-page .contact-social-directory{padding:35px 0 40px}
+ .contact-page .contact-social-directory{padding-top:0}
+ .contact-page .contact-section-heading{margin-bottom:22px}
+ .contact-page .contact-section-heading h2{font-size:26px}
+ .contact-page .contact-hub-info,.contact-page .contact-hub-qr,.contact-page .contact-hub-notes{padding:20px 16px}
+ .contact-page .contact-email-line a{min-width:0;max-width:100%;font-size:19px;overflow-wrap:anywhere}
+ .contact-page .contact-copy-btn{min-height:42px}
+ .contact-page .contact-qr-dialog{width:min(92vw,480px);max-width:92vw}
+ .contact-page .contact-dialog-inner{padding:17px 16px 20px}
+ .contact-page .contact-dialog-heading button{width:44px;height:44px;flex:0 0 44px}
+ .contact-page .contact-social-entry{padding:18px 9px}
+ .contact-page .contact-social-entry .contact-social-icon{width:48px;height:48px}
+ .contact-page .contact-social-account{font-size:14px}
+ .planet-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;padding:32px 0 25px}
+ .planet-footer-brand{grid-column:1/-1}
+ .planet-footer-wechat{min-width:0;grid-column:1/-1;justify-self:center;text-align:center}
+ .planet-footer-group a{min-height:32px;align-items:center;font-size:14px}
+ .planet-footer-friends{gap:11px 14px}
+ .planet-footer-friends a{display:inline-flex;align-items:center;min-height:32px}
+ .planet-footer-legal{gap:10px;overflow-wrap:anywhere}
+}
+@media(max-width:520px){
+ #aiMarketingSection .ai-matrix-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #aiMarketingSection .ai-col-link{display:grid;grid-template-columns:minmax(94px,.36fr) minmax(0,.64fr);min-height:0}
+ #aiMarketingSection .planet-op-cover{height:auto;flex:none;min-height:155px;border-bottom:0;border-right:1px solid #e0eaf8}
+ #aiMarketingSection .planet-op-visual{max-width:none;flex:1 1 auto;height:100%}
+ #aiMarketingSection .ai-col-front,#aiMarketingSection .ai-col-back{padding:14px 12px}
+ #aiMarketingSection .planet-op-title{font-size:20px;line-height:1.3}
+ #aiMarketingSection .planet-op-benefit{font-size:13px;line-height:1.55;min-height:0;margin-top:5px}
+ #aiMarketingSection .planet-op-features{gap:5px 8px;margin-top:9px;padding-top:8px}
+ #aiMarketingSection .planet-op-features li{font-size:12px;line-height:1.5;padding-bottom:4px}
+ #aiMarketingSection .planet-op-detail{font-size:13px;line-height:1.6}
+}
+@media(max-width:520px) and (hover:none){
+ #aiMarketingSection .ai-col-back{display:none}
+ #aiMarketingSection .ai-col:hover .ai-col-front,#aiMarketingSection .ai-col:focus-within .ai-col-front{visibility:visible;opacity:1;transform:none}
+}
+@media(min-width:390px) and (max-width:420px){
+ .contact-page .contact-qr-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:380px){
+ .site-subpage.news-category-page .category-list-row{grid-template-columns:88px minmax(0,1fr);gap:7px 10px}
+ .site-subpage.news-category-page .category-list-cover{width:88px;height:58px}
+ .site-subpage.news-category-page .category-list-copy h2{font-size:17px}
+}
