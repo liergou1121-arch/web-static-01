@@ -1271,3 +1271,18 @@
  .contact-page .contact-social-entry:nth-child(2n){border-right:0}
  .contact-page .contact-social-entry:nth-child(-n+2){border-bottom:1px solid #e5ecf4}
 }
+
+/* Selected original VI material; only about/contact inner-page visual regions. */
+.site-subpage .about-brand-material{display:block;min-height:0;margin:0;overflow:hidden;background:#fff;border:1px solid #dce7f8;border-radius:4px}
+.site-subpage .about-brand-material img{display:block;width:100%;height:auto;object-fit:contain}
+.site-subpage .about-brand-material figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;padding:15px 19px}
+.site-subpage .about-brand-material figcaption span{font-size:17px;font-weight:400;color:#142e65;letter-spacing:.08em}
+.site-subpage .about-brand-material figcaption small{font-size:12px;color:#63758a;letter-spacing:.03em}
+.contact-page .contact-hero-art .contact-brand-mascot{width:auto;max-width:100%;height:clamp(190px,17vw,240px);object-fit:contain;z-index:1}
+
+/* Original-logo watermarks aligned to the screen surfaces of the existing ecosystem sprite. */
+#deploymentSection .planet-eco-visual{container-type:inline-size}
+#deploymentSection .eco-brand-mark{position:absolute;z-index:1;display:block;height:auto;pointer-events:none;transform-origin:center;object-fit:contain}
+#deploymentSection .eco-mark-monitor{left:58%;top:46%;top:calc(50% - 2.93cqw);width:8%;max-width:60px;opacity:.24;transform:translate(-50%,-50%) rotate(4deg)}
+#deploymentSection .eco-mark-phone{left:64.5%;top:59.4%;top:calc(50% + 6.27cqw);width:4.3%;max-width:34px;opacity:.25;transform:translate(-50%,-50%) rotate(5deg)}
+#deploymentSection .eco-mark-channel{left:63.4%;top:46%;top:calc(50% - 2.93cqw);width:10%;max-width:78px;opacity:.27;transform:translate(-50%,-50%) rotate(-9deg) scaleY(.78)}
