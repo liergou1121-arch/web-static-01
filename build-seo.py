@@ -13,7 +13,7 @@ url=base+logo
 favicon_version=hashlib.sha256((root/"favicon.ico").read_bytes()).hexdigest()[:12]
 alt="ORIGINODE 起源节点蓝色品牌标志"
 esc=lambda text:html.escape(text,quote=True)
-SEO_PROFILES = {'index.html': ('起源星球｜企业级虚拟电商管理系统',
+SEO_PROFILES = {'index.html': ('起源星球｜企业级虚拟电商管理系统｜ORIGINODE',
                 '起源星球是企业级虚拟电商管理系统，支持代充放单、餐饮代下、卡券寄售与回收，以及接单履约、库存和资金管理，适用于企业搭建数字交易接单平台。',
                 ['企业级虚拟电商管理系统', '代充放单系统', '代充接单平台', '餐饮代下系统', '数字交易接单平台', '企业代充放单接单系统', '餐饮代下接单平台搭建', '卡券寄售系统', '卡券回收系统']),
  'features.html': ('数字交易接单管理系统功能 - 起源星球',
