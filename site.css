@@ -1286,3 +1286,15 @@
 #deploymentSection .eco-mark-monitor{left:58%;top:46%;top:calc(50% - 2.93cqw);width:8%;max-width:60px;opacity:.24;transform:translate(-50%,-50%) rotate(4deg)}
 #deploymentSection .eco-mark-phone{left:64.5%;top:59.4%;top:calc(50% + 6.27cqw);width:4.3%;max-width:34px;opacity:.25;transform:translate(-50%,-50%) rotate(5deg)}
 #deploymentSection .eco-mark-channel{left:63.4%;top:46%;top:calc(50% - 2.93cqw);width:10%;max-width:78px;opacity:.27;transform:translate(-50%,-50%) rotate(-9deg) scaleY(.78)}
+
+/* Original capybara VI artwork on pricing and all-news heroes only. */
+.site-subpage .branded-subhero{min-height:340px;padding:48px 0 58px}
+.site-subpage .branded-subhero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);gap:38px;align-items:center}
+.site-subpage .branded-subhero-copy{position:relative;z-index:1;min-width:0}
+.site-subpage .branded-subhero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:248px;overflow:hidden;isolation:isolate}
+.site-subpage .branded-subhero-word{position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(65px,7.6vw,112px);line-height:1;letter-spacing:.055em;font-weight:400;color:#0071ef12}
+.site-subpage .branded-subhero-orbit{position:absolute;z-index:-1;width:236px;height:164px;border:1px solid #9ac6ff70;border-radius:50%;transform:rotate(-25deg)}
+.site-subpage .branded-subhero-orbit.orbit2{width:278px;height:194px;transform:rotate(25deg)}
+.site-subpage .branded-subhero-art img{display:block;position:relative;width:auto;max-width:100%;height:clamp(190px,17vw,246px);object-fit:contain}
+@media(max-width:1000px){.site-subpage .branded-subhero-inner{grid-template-columns:minmax(0,1fr) minmax(220px,.6fr);gap:24px}}
+@media(max-width:850px){.site-subpage .branded-subhero{min-height:0;padding:40px 0 48px}.site-subpage .branded-subhero-inner{grid-template-columns:1fr}.site-subpage .branded-subhero-art{display:none}}
