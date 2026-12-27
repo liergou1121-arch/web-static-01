@@ -1357,3 +1357,58 @@
  #productPrice .cta-banner-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,190px) auto;gap:26px;padding-top:36px;padding-bottom:36px}
  #productPrice .planet-consult-mascot{display:block;justify-self:center;width:auto;height:clamp(148px,13vw,176px);max-width:100%;object-fit:contain;pointer-events:none}
 }
+
+/* Mobile navigation: desktop markup stays shared; no-script fallback keeps original visible links. */
+#header_entry .site-nav-content{display:contents}
+#header_entry .mobile-nav-toggle,#header_entry .mobile-nav-heading,#header_entry .mobile-nav-backdrop{display:none}
+@media(max-width:900px){
+ .site-header.mobile-nav-ready{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .site-header.mobile-nav-ready #header_entry{height:64px;padding:0 20px;display:flex;flex-wrap:nowrap;align-content:normal;align-items:center;justify-content:space-between;gap:12px}
+ .site-header.mobile-nav-ready .originode-lockup img{height:30px}
+ .site-header.mobile-nav-ready .originode-wordmark{width:132px}
+ #header_entry .mobile-nav-toggle,#header_entry .mobile-nav-close{align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;background:transparent;border:1px solid #dce6f2;border-radius:2px;color:#213955;cursor:pointer}
+ .mobile-nav-ready #header_entry .mobile-nav-toggle{display:inline-flex}
+ .mobile-nav-ready #header_entry .mobile-nav-backdrop{display:block;position:fixed;inset:0;background:rgba(6,22,42,.45);z-index:300;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s}
+ .mobile-nav-ready #header_entry .site-nav-content{display:block;position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);height:100vh;height:100dvh;background:#fff;z-index:301;overflow:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform .28s var(--ease),visibility .28s;box-shadow:-12px 0 44px rgba(12,40,76,.13);padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+ .mobile-nav-open #header_entry .mobile-nav-backdrop{opacity:1;visibility:visible;pointer-events:auto}
+ .mobile-nav-open #header_entry .site-nav-content{transform:translateX(0);visibility:visible;pointer-events:auto}
+ .mobile-nav-ready #header_entry .mobile-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;border-bottom:1px solid #e2eaf3;font-size:19px;font-weight:400;color:#172f4e}
+ .mobile-nav-ready #header_entry .mobile-nav-close{display:inline-flex}
+ .mobile-nav-ready #header_entry .nav-menu{display:block;margin:0;padding:8px 0;list-style:none}
+ .mobile-nav-ready #header_entry .nav-item{display:block;position:relative;height:auto;min-height:54px;margin:0;font-size:16px;border-bottom:1px solid #ebeff4;white-space:normal}
+ .mobile-nav-ready #header_entry .nav-item>a,.mobile-nav-ready #header_entry .product-menu-link{display:flex;align-items:center;min-height:54px;height:auto;padding:0 5px;font-size:16px;font-weight:400;color:#263b55}
+ .mobile-nav-ready #header_entry .nav-item>a[aria-current="page"],.mobile-nav-ready #header_entry .product-menu-link[aria-current="page"]{color:var(--primary)}
+ .mobile-nav-ready #header_entry .product-menu{height:auto}
+ .mobile-nav-ready #header_entry .product-menu-trigger{height:auto;justify-content:space-between}
+ .mobile-nav-ready #header_entry .product-menu-toggle{flex:0 0 44px;width:44px;min-width:44px;background:var(--primary-soft);border-radius:2px;align-self:center;height:40px}
+ .mobile-nav-ready #header_entry .product-panel-wrap{position:static;width:auto;transform:none;padding:0 0 12px}
+ .mobile-nav-ready #header_entry .product-panel{display:block;max-height:none;overflow:visible;box-shadow:none;border-color:#e1eaf4;border-radius:4px}
+ .mobile-nav-ready #header_entry .product-overview{padding:16px;border:0;border-bottom:1px solid #e3ebf5}
+ .mobile-nav-ready #header_entry .product-overview img{float:left;width:32px;margin:2px 12px 0 0}
+ .mobile-nav-ready #header_entry .product-overview h2{font-size:20px}
+ .mobile-nav-ready #header_entry .product-overview-description{font-size:13px;line-height:1.7}
+ .mobile-nav-ready #header_entry .product-panel-group{padding:16px}
+ .mobile-nav-ready #header_entry .product-panel-support{border-left:0;border-top:1px solid #e5ebf3}
+ .mobile-nav-ready #header_entry .product-panel-grid{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-nav-ready #header_entry .product-panel-grid a{min-height:58px;padding:8px 5px}
+ .mobile-nav-ready #header_entry .product-panel-grid span{font-size:14px}
+ .mobile-nav-ready #header_entry .product-panel-grid small{font-size:12px}
+ .mobile-nav-ready #header_entry .nav-right{display:flex;flex-direction:column;align-items:stretch;gap:12px;white-space:normal;margin-top:10px}
+ .mobile-nav-ready #header_entry .demo-menu>summary{display:flex;justify-content:space-between;min-height:48px;width:100%;padding:0 14px;font-size:15px}
+ .mobile-nav-ready #header_entry .demo-menu>summary::after{content:"";width:8px;height:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+ .mobile-nav-ready #header_entry .demo-menu[open]>summary::after{transform:rotate(225deg)}
+ .mobile-nav-ready #header_entry .demo-panel-wrap{position:static;width:auto;max-width:none;margin:0;padding-top:8px}
+ .mobile-nav-ready #header_entry .demo-panel{display:block;max-height:none;overflow:visible;box-shadow:none;padding:16px}
+ .mobile-nav-ready #header_entry .demo-address-column .demo-info>div,.mobile-nav-ready #header_entry .demo-credentials-column .demo-info>div{grid-template-columns:1fr;gap:3px}
+ .mobile-nav-ready #header_entry .demo-mini.demo-column{min-width:0;gap:12px}
+ .mobile-nav-ready #header_entry .reg-btn{min-height:48px;width:100%;font-size:15px}
+ html.site-mobile-drawer-open,html.site-mobile-drawer-open body{overflow:hidden;overscroll-behavior:none}
+ .site-header.mobile-nav-ready ~ main #homeBanner{--hero-header-height:64px}
+}
+@media(max-width:420px){
+ .site-header.mobile-nav-ready #header_entry{padding:0 16px}
+ .site-header.mobile-nav-ready .originode-lockup img{height:27px}
+ .site-header.mobile-nav-ready .originode-wordmark{width:119px}
+ .mobile-nav-ready #header_entry .site-nav-content{padding-left:16px;padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){#header_entry .site-nav-content,#header_entry .mobile-nav-backdrop{transition:none!important}}
