@@ -1182,3 +1182,19 @@
  #header_entry .demo-mini.demo-column h3{margin:0}
 }
 @media(max-width:420px){#header_entry .demo-panel-wrap{left:16px;right:16px}#header_entry .demo-panel{padding:16px}#header_entry .demo-mini-placeholder{width:100px;height:100px}}
+
+/* Contact page: genuine WeChat code and honest enterprise-WeChat reservation. */
+.site-subpage .contact-scan-section{padding-top:0}
+.site-subpage .contact-scan-section .wrapper{max-width:1480px}
+.site-subpage .contact-scan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.site-subpage .contact-scan-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:33px 34px;background:#fff;border:1px solid #dce6f2;border-radius:4px;min-width:0}
+.site-subpage .contact-scan-copy{min-width:0}
+.site-subpage .contact-scan-copy h3{font-size:25px;line-height:1.4;color:#182f4c;font-weight:400;margin:1px 0 13px}
+.site-subpage .contact-scan-copy p:not(.sub-kicker){font-size:16px;line-height:1.85;color:#60728a}
+.site-subpage .contact-scan-note{display:block;font-size:13px;color:#7e8da1;margin-top:15px}
+.site-subpage .contact-scan-code{display:flex;align-items:center;justify-content:center;width:180px;height:180px;padding:15px;flex:none;background:#fff;border:1px solid #e3eaf4;border-radius:4px}
+.site-subpage .contact-scan-code img{display:block;width:148px;height:148px;object-fit:contain}
+.site-subpage .contact-scan-code:hover{border-color:#b4d2f7}
+.site-subpage .contact-scan-placeholder{background:#f7f9fc;border:1px dashed #d2dce9;color:#8594a8;font-size:14px;text-align:center;line-height:1.8}
+@media(max-width:900px){.site-subpage .contact-scan-grid{grid-template-columns:1fr}.site-subpage .contact-scan-card{padding:27px}}
+@media(max-width:520px){.site-subpage .contact-scan-card{flex-direction:column;align-items:flex-start;gap:20px;padding:24px}.site-subpage .contact-scan-code{align-self:center}}
