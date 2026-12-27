@@ -219,7 +219,7 @@
     }
     #footer .wm-footer-inner { max-width: 1480px; padding: 0 24px; color: #fff; }
     .planet-footer-main {
-      display: grid; grid-template-columns: minmax(300px, 1.65fr) repeat(3, minmax(0, 1fr));
+      display: grid; grid-template-columns: minmax(280px, 1.65fr) repeat(3, minmax(0, 1fr)) minmax(156px, auto);
       gap: 42px; padding: 56px 0 42px;
     }
     .planet-footer-brand { min-width: 0; }
@@ -239,6 +239,17 @@
       color: #fff; text-decoration: underline; text-underline-offset: 4px;
     }
     #footer a:focus-visible { outline: 2px solid #86bfff; outline-offset: 4px; border-radius: 2px; }
+    .planet-footer-wechat { justify-self: end; min-width: 156px; padding-top: 3px; }
+    .planet-footer-wechat h3 { font-size: 16px; font-weight: 400; line-height: 24px; color: #f5f5f5; margin-bottom: 17px; }
+    .planet-footer-qr-link {
+      display: flex; justify-content: center; align-items: center; width: 156px; height: 156px;
+      padding: 14px; border-radius: 4px; background: #fff;
+    }
+    .planet-footer-wechat img { display: block; width: 128px; height: 128px; object-fit: contain; }
+    .planet-footer-qr-caption { color: #b3b3b3; font-size: 13px; line-height: 20px; margin-top: 9px; text-align: center; }
+    @media (max-width: 1000px) { .planet-footer-wechat { justify-self: start; } }
+    @media (max-width: 640px) { .planet-footer-wechat h3 { margin-bottom: 12px; } }
+
     .planet-footer-friends {
       display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 25px;
       padding: 19px 0; border-top: 1px solid rgba(255,255,255,.15);
