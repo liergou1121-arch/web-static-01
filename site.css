@@ -1078,3 +1078,11 @@
  #header_entry .demo-panel{padding:16px}
  #header_entry .demo-info>div{grid-template-columns:68px minmax(0,1fr);gap:5px}
 }
+
+/* Reserved mini-program image in the shared demo panel; no fake scannable code. */
+#header_entry .demo-panel{max-height:min(540px,calc(100vh - 92px));overflow-y:auto;overscroll-behavior:contain}
+#header_entry .demo-mini{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:15px;margin-top:16px;border-top:1px solid #e8edf4}
+#header_entry .demo-mini>span{color:#63758b;font-size:13px;font-weight:400;line-height:22px}
+#header_entry .demo-mini-placeholder{display:flex;align-items:center;justify-content:center;width:112px;height:112px;flex:none;background:#f9fbfd;border:1px dashed #cdd7e3;border-radius:4px;color:#8a97a8;font-size:12px;font-weight:400;text-align:center;line-height:1.5;padding:9px}
+#header_entry .demo-mini img{display:block;flex:none;width:112px;height:112px;object-fit:contain;background:#fff;border-radius:4px}
+@media(max-width:900px){#header_entry .demo-panel{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}}
