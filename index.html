@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>起源星球 - 企业级数字交易管理系统</title>
+  <meta name="description" content="起源星球是广州起源节点科技有限公司推出的企业级数字交易管理系统，覆盖代充放单、餐饮代下、卡券寄售、卡券回收和运营管理。" />
+
+  <script>
+    // Disable native saved-position restoration for the lifetime of this document.
+    (() => {
+      try {
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      } catch (_) {}
+
+      const perf = window.performance;
+      const nav = perf && typeof perf.getEntriesByType === "function" ? perf.getEntriesByType("navigation")[0] : null;
+      if (!(nav ? nav.type === "reload" : perf && perf.navigation && perf.navigation.type === 1)) return;
+
+      // Only a genuine reload discards an existing fragment; new deep links are untouched.
+      if (location.hash) {
+        try { history.replaceState(history.state, "", location.href.split("#")[0]); } catch (_) {}
+      }
+      const style = document.documentElement.style;
+      const previousBehavior = style.scrollBehavior, previousAnchor = style.overflowAnchor;
+      const previousOpacity = style.opacity;
+      style.scrollBehavior = "auto";
+      style.overflowAnchor = "none";
+      style.opacity = "0";
+      let pending = true;
+      const inputs = ["pointerdown", "touchstart", "wheel", "keydown", "hashchange"];
+      function finish(reset) {
+        if (!pending) return;
+        pending = false;
+        window.removeEventListener("pageshow", shown);
+        window.removeEventListener("pagehide", cancel);
+        inputs.forEach(type => window.removeEventListener(type, cancel, true));
+        try {
+          if (reset) window.scrollTo(0, 0);
+        } finally {
+          style.scrollBehavior = previousBehavior;
+          style.overflowAnchor = previousAnchor;
+          style.opacity = previousOpacity;
+        }
+        // Intentionally never switch back to auto. The next reload's old document
+        // must already have native scroll restoration disabled before it starts.
+      }
+      function shown(event) { finish(!event.persisted); }
+      function cancel() { finish(false); }
+      window.addEventListener("pageshow", shown, { once: true });
+      window.addEventListener("pagehide", cancel, { once: true });
+      inputs.forEach(type => window.addEventListener(type, cancel, { capture: true, passive: true }));
+    })();
+  </script>
+  <link rel="stylesheet" href="site.css" />
+  <!-- SEO LOGO START -->
+  <link rel="canonical" href="https://web.qiyos.cn/" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=7da5761c1b92" sizes="16x16 32x32 48x48 64x64" />
+  <link rel="icon" type="image/png" href="originode-header-logo-blue.png" sizes="512x414" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="起源星球" />
+  <meta property="og:title" content="起源星球 - 企业级数字交易管理系统" />
+  <meta property="og:description" content="起源星球是广州起源节点科技有限公司推出的企业级数字交易管理系统，覆盖代充放单、餐饮代下、卡券寄售、卡券回收和运营管理。" />
+  <meta property="og:url" content="https://web.qiyos.cn/" />
+  <meta property="og:image" content="https://web.qiyos.cn/originode-header-logo-blue.png" />
+  <meta property="og:image:secure_url" content="https://web.qiyos.cn/originode-header-logo-blue.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="414" />
+  <meta property="og:image:alt" content="ORIGINODE 起源节点蓝色品牌标志" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="起源星球 - 企业级数字交易管理系统" />
+  <meta name="twitter:description" content="起源星球是广州起源节点科技有限公司推出的企业级数字交易管理系统，覆盖代充放单、餐饮代下、卡券寄售、卡券回收和运营管理。" />
+  <meta name="twitter:image" content="https://web.qiyos.cn/originode-header-logo-blue.png" />
+  <meta name="twitter:image:alt" content="ORIGINODE 起源节点蓝色品牌标志" />
+  <!-- SEO LOGO END -->
+</head>
+<body id="pageTop">
+<!-- SHARED:header:START -->
+  <header class="site-header">
+    <div id="header_entry" class="wrapper">
+      <div class="header-logo">
+        <a class="originode-lockup" href="index.html#homeBanner" aria-label="ORIGINODE 起源节点 · 返回首页" title="ORIGINODE 起源节点">
+          <img src="originode-header-logo-blue.png" alt="" width="512" height="414" />
+          <svg class="originode-wordmark" lang="en" viewBox="0 0 156 24" width="156" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <title>ORIGINODE</title>
+            <g fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="square" stroke-linejoin="bevel">
+              <path d="M8 3H11Q17 3 17 9V15Q17 21 11 21H8Q2 21 2 15V9Q2 3 8 3Z"/>
+              <path d="M24 21V3H32Q38 3 38 8Q38 13 32 13H24M30 13L38 21"/>
+              <path d="M45 3V21"/>
+              <path d="M65 5Q63 3 59 3H58Q52 3 52 9V15Q52 21 58 21H60Q66 21 66 16V12H60"/>
+              <path d="M73 3V21"/>
+              <path d="M80 21V3L94 21V3"/>
+              <path d="M107 3H110Q116 3 116 9V15Q116 21 110 21H107Q101 21 101 15V9Q101 3 107 3Z"/>
+              <path d="M123 3H129Q137 3 137 12Q137 21 129 21H123Z"/>
+              <path d="M153 3H144V21H153M144 12H151"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="index.html#homeBanner">首页</a></li>
+        <li class="nav-item" tabindex="0">
+          <a href="features.html">产品功能</a>
+          <i class="nav-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M10.3484 5.3637C10.6078 5.1726 10.973 5.2279 11.1641 5.4873C11.3439 5.7314 11.3055 6.0692 11.0841 6.2675L11.0405 6.3029L7 9.2801L2.9595 6.3029C2.7002 6.1118 2.6448 5.7467 2.8359 5.4873C3.0158 5.2432 3.3499 5.1798 3.6048 5.3325L3.6516 5.3637L7 7.8311L10.3484 5.3637Z"/></svg></i>
+          <div class="popover">
+            <div class="popover-inner">
+              <ul class="popover-col">
+                <a class="popover-link" href="features.html#businessFeatures"><li><img class="popover-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2VmZjZmZiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNzFlZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOSIvPjxlbGxpcHNlIGN4PSIxNiIgY3k9IjE2IiByeD0iMTYiIHJ5PSI1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzAgMTYgMTYpIi8+PC9nPjwvc3ZnPg==" alt="四大业务场景" /><div><div class="popover-title">四大业务场景</div><div class="popover-desc">代充 / 餐饮 / 卡券交易</div></div></li></a>
+                <a class="popover-link" href="index.html#aiMarketingSection"><li><img class="popover-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2VmZjZmZiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNzFlZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI0IiByeD0iMyIvPjxwYXRoIGQ9Ik0xMSAxMWgxME0xMSAxNmgxME0xMSAyMWg3Ii8+PC9nPjwvc3ZnPg==" alt="企业级运营管理" /><div><div class="popover-title">企业级运营管理</div><div class="popover-desc">接单、库存、结算与风控</div></div></li></a>
+                <li><a class="popover-link" href="features.html#operationsFeatures"><div><div class="popover-title">运营功能详解</div><div class="popover-desc">接单、库存、结算及风控</div></div></a></li>
+                <li><a class="popover-link" href="features.html#deploymentFeatures"><div><div class="popover-title">部署与渠道接入</div><div class="popover-desc">独立部署与多端覆盖</div></div></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a href="pricing.html">套餐价格</a></li>
+        <li class="nav-item"><a href="contact.html">联系我们</a></li>
+        <li class="nav-item"><a href="news.html">最新动态</a></li>
+        <li class="nav-item"><a href="about.html">关于我们</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="login-btn" href="https://b.originode.cn/m/" target="_blank" rel="noopener noreferrer">产品演示</a>
+        <a class="reg-btn" href="contact.html">企业版咨询</a>
+      </div>
+    </div>
+  </header>
+<!-- SHARED:header:END -->
+  <script src="site-shell.js" data-region="header"></script>
+
+  <main>
+  <div class="homeBanner" id="homeBanner">
+    <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide swiper-slide-active" data-index="0">
+          <div class="slide-canvas" style="background:#D4E3FA">
+            <div class="slide-inner">
+              <span class="banner-img-wrap"><img alt="起源星球概念插图" src="origin-planet-hero-banner-benefits.png" decoding="async" class="Home_bannerImage__xhZle" /></span>
+              <div class="wrapper banner-copy">
+                <h1>起源星球</h1>
+                <h3>ORIGIN PLANET · 企业级数字交易管理系统<br>集中管理代充放单、餐饮代下与虚拟卡券交易</h3>
+                <a class="primaryBtn" href="contact.html">产品咨询</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide" data-index="1">
+          <div class="slide-canvas" style="background:#D5E3F8">
+            <div class="slide-inner">
+              <span class="banner-img-wrap"><img alt="交易运营一体化概念插图" src="origin-planet-hero-banner-channels.png" decoding="async" class="Home_bannerImage__xhZle" /></span>
+              <div class="wrapper banner-copy">
+                <h2>交易运营一体化</h2>
+                <h3>覆盖接单履约、库存同步、资金结算与交易风控，让日常运营更有条理</h3>
+                <a class="primaryBtn" href="pricing.html">查看企业版</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrapper banner-pagination-wrap">
+      <ul class="banner-pagination" id="bannerPagination"></ul>
+    </div>
+  </div>
+
+  <div class="notice-bar" id="cases">
+    <div class="wrapper">
+      <ul class="notice-list">
+        <li class="notice-item"><img alt="" class="notice-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3MWVmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSI2IiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iMjQiIHJ4PSIzIi8+PHBhdGggZD0iTTExIDExaDEwTTExIDE2aDEwTTExIDIxaDciLz48L2c+PC9zdmc+" /><a class="notice-link" href="#businessScenes">代充放单：统一管理业务订单</a></li>
+        <li class="notice-item"><img alt="" class="notice-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3MWVmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNyA0djhtNC04djhtNC04djhNNyAxMmMwIDQgOCA0IDggMG0tNCA0djEyTTI0IDRjLTMgMy00IDgtNCAxMmg0djEyIi8+PC9nPjwvc3ZnPg==" /><a class="notice-link" href="#businessScenes">餐饮代下：集中整理代下订单</a></li>
+        <li class="notice-item"><img alt="" class="notice-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3MWVmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSA4aDIydjVhMyAzIDAgMCAwIDAgNnY1SDV2LTVhMyAzIDAgMCAwIDAtNnoiLz48cGF0aCBkPSJNMTkgOHYzbTAgM3Y0bTAgM3YzIi8+PC9nPjwvc3ZnPg==" /><a class="notice-link" href="#businessScenes">卡券寄售：集中管理虚拟卡券</a></li>
+        <li class="notice-item"><img alt="" class="notice-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDA3MWVmIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjUgMTNhMTAgMTAgMCAwIDAtMTgtNEw0IDE0bTAtN3Y3aDdNNyAxOWExMCAxMCAwIDAgMCAxOCA0bDMtNW0wIDd2LTdoLTciLz48L2c+PC9zdmc+" /><a class="notice-link" href="#businessScenes">卡券回收：纳入统一业务流程</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="ai-marketing-section" id="aiMarketingSection">
+    <div class="wrapper">
+      <div class="ai-marketing-head planet-editorial-title planet-editorial-title--tinted">
+        <span class="planet-editorial-watermark" aria-hidden="true">OPERATIONS</span>
+        <h2>企业级运营管理，让数字交易更有序</h2>
+        <p>从业务订单、履约到库存、资金结算与交易风控，围绕日常经营集中管理</p>
+      </div>
+      <div class="ai-matrix-grid">
+        <div class="ai-col" id="businessScenes">
+          <a class="ai-col-link" href="#aiMarketingSection">
+            <div class="planet-op-cover" aria-hidden="true">
+              <div class="planet-op-visual planet-op-visual--business"></div>
+            </div>
+            <div class="planet-op-content">
+              <div class="ai-col-front">
+                <h3 class="planet-op-title">业务场景</h3>
+                <p class="planet-op-benefit">多类数字交易业务集中管理</p>
+                <ul class="planet-op-features" aria-label="业务场景相关功能"><li>代充放单</li><li>餐饮代下</li><li>卡券寄售</li><li>卡券回收</li></ul>
+              </div>
+              <div class="ai-col-back">
+                <h3 class="planet-op-title">业务场景</h3>
+                <p class="planet-op-detail">四大核心业务场景纳入一套系统，减少不同业务之间重复整理和沟通的管理负担。</p>
+                <span class="planet-op-more">查看业务场景 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="ai-col">
+          <a class="ai-col-link" href="#businessScenes">
+            <div class="planet-op-cover" aria-hidden="true">
+              <div class="planet-op-visual planet-op-visual--fulfilment"></div>
+            </div>
+            <div class="planet-op-content">
+              <div class="ai-col-front">
+                <h3 class="planet-op-title">接单履约</h3>
+                <p class="planet-op-benefit">统一跟进订单流转与履约进度</p>
+                <ul class="planet-op-features" aria-label="接单履约相关功能"><li>任务发布</li><li>接单处理</li><li>履约跟进</li><li>订单状态</li></ul>
+              </div>
+              <div class="ai-col-back">
+                <h3 class="planet-op-title">接单履约</h3>
+                <p class="planet-op-detail">围绕业务订单及接单履约集中管理，帮助团队清晰地跟进日常业务进度。</p>
+                <span class="planet-op-more">查看业务场景 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="ai-col">
+          <a class="ai-col-link" href="#businessScenes">
+            <div class="planet-op-cover" aria-hidden="true">
+              <div class="planet-op-visual planet-op-visual--inventory"></div>
+            </div>
+            <div class="planet-op-content">
+              <div class="ai-col-front">
+                <h3 class="planet-op-title">库存同步</h3>
+                <p class="planet-op-benefit">货源与库存统一协同</p>
+                <ul class="planet-op-features" aria-label="库存同步相关功能"><li>货源管理</li><li>卡券上架</li><li>库存同步</li><li>库存预警</li></ul>
+              </div>
+              <div class="ai-col-back">
+                <h3 class="planet-op-title">库存同步</h3>
+                <p class="planet-op-detail">将虚拟卡券交易与库存管理结合，围绕寄售及回收业务开展日常库存运营。</p>
+                <span class="planet-op-more">查看业务场景 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="ai-col">
+          <a class="ai-col-link" href="#businessScenes">
+            <div class="planet-op-cover" aria-hidden="true">
+              <div class="planet-op-visual planet-op-visual--settlement"></div>
+            </div>
+            <div class="planet-op-content">
+              <div class="ai-col-front">
+                <h3 class="planet-op-title">资金结算</h3>
+                <p class="planet-op-benefit">交易资金与账目集中管理</p>
+                <ul class="planet-op-features" aria-label="资金结算相关功能"><li>资金流水</li><li>履约结算</li><li>分账管理</li><li>日结对账</li></ul>
+              </div>
+              <div class="ai-col-back">
+                <h3 class="planet-op-title">资金结算</h3>
+                <p class="planet-op-detail">集中关注交易相关的资金结算与日常账目核对，使经营管理更有条理。</p>
+                <span class="planet-op-more">查看业务场景 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="ai-col">
+          <a class="ai-col-link" href="#businessScenes">
+            <div class="planet-op-cover" aria-hidden="true">
+              <div class="planet-op-visual planet-op-visual--risk"></div>
+            </div>
+            <div class="planet-op-content">
+              <div class="ai-col-front">
+                <h3 class="planet-op-title">交易风控</h3>
+                <p class="planet-op-benefit">围绕订单异常建立风控管理</p>
+                <ul class="planet-op-features" aria-label="交易风控相关功能"><li>订单风控</li><li>异常订单拦截</li><li>限频限购</li><li>信用约束</li></ul>
+              </div>
+              <div class="ai-col-back">
+                <h3 class="planet-op-title">交易风控</h3>
+                <p class="planet-op-detail">将交易风控融入日常运营管理，兼顾订单、库存及资金相关的业务流程。</p>
+                <span class="planet-op-more">查看业务场景 <span aria-hidden="true">→</span></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="planet-eco-section" id="deploymentSection" aria-labelledby="deploymentTitle">
+    <div class="wrapper">
+      <div class="planet-section-head planet-editorial-title">
+        <span class="planet-editorial-watermark" aria-hidden="true">ECOSYSTEM</span>
+        <h2 id="deploymentTitle">部署与渠道生态</h2>
+        <p>独立部署、多端覆盖与渠道对接，满足企业数字交易运营的不同场景。</p>
+      </div>
+      <div class="planet-eco-grid">
+        <article class="planet-eco-card">
+          <div class="planet-eco-visual planet-eco-visual--deployment" aria-hidden="true"></div>
+          <div class="planet-eco-copy">
+            <span class="planet-eco-kicker" lang="en">DEPLOYMENT & DEVICES</span>
+            <h3>部署与多端</h3>
+            <p>支持独立部署，由企业自行管理业务数据，同时覆盖不同终端的业务接入。</p>
+            <ul class="planet-eco-tags" aria-label="支持终端">
+              <li>PC</li><li>H5</li><li>小程序</li>
+            </ul>
+          </div>
+        </article>
+        <article class="planet-eco-card">
+          <div class="planet-eco-visual planet-eco-visual--channels" aria-hidden="true"></div>
+          <div class="planet-eco-copy">
+            <span class="planet-eco-kicker" lang="en">CHANNEL ECOSYSTEM</span>
+            <h3>渠道与运营</h3>
+            <p>对接货源渠道，将库存同步、订单与资金管理纳入统一运营流程。</p>
+            <ul class="planet-eco-tags" aria-label="渠道运营能力">
+              <li>货源渠道对接</li><li>统一运营管理</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="planet-news-section" id="newsSection" aria-labelledby="newsTitle">
+    <div class="wrapper">
+      <div class="planet-news-heading">
+        <h2 id="newsTitle">新闻资讯</h2>
+        <p>起源星球的产品发布、官方公告与产品指南</p>
+      </div>
+      <div class="planet-news-grid">
+        <article class="planet-news-card">
+          <div class="planet-news-cover planet-news-cover-product">
+            <div class="planet-news-cover-copy">
+              <span class="planet-news-cover-kicker" lang="en">PRODUCT UPDATES</span>
+              <h3>产品动态</h3>
+              <span class="planet-news-cover-rule" aria-hidden="true"></span>
+              <span class="planet-news-cover-caption">功能更新</span>
+            </div>
+          </div>
+          <div class="planet-news-body">
+            <a class="planet-news-feature" href="news-launch.html">
+              <div class="planet-news-meta"><span class="planet-news-kind">产品发布</span><time datetime="2026-11-03">2026.11.03</time></div>
+              <h4>起源星球正式上线</h4>
+              <p>面向卡券寄售、货源管理与交易运营，提供一体化业务管理。</p>
+            </a>
+            <ul class="planet-news-items" aria-label="相关产品功能">
+              <li><a href="#businessScenes"><span class="planet-news-topic">产品</span><span class="planet-news-item-title">四大业务场景介绍</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+              <li><a href="#aiMarketingSection"><span class="planet-news-topic">功能</span><span class="planet-news-item-title">接单履约及库存同步</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+              <li><a href="#aiMarketingSection"><span class="planet-news-topic">运营</span><span class="planet-news-item-title">资金结算与交易风控</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="planet-news-card">
+          <div class="planet-news-cover planet-news-cover-company">
+            <div class="planet-news-cover-copy">
+              <span class="planet-news-cover-kicker" lang="en">COMPANY DYNAMICS</span>
+              <h3>官方公告</h3>
+              <span class="planet-news-cover-rule" aria-hidden="true"></span>
+              <span class="planet-news-cover-caption">企业资讯</span>
+            </div>
+          </div>
+          <div class="planet-news-body">
+            <a class="planet-news-feature" href="news-enterprise.html">
+              <div class="planet-news-meta"><span class="planet-news-kind">企业版咨询</span></div>
+              <h4>企业版方案咨询</h4>
+              <p>了解起源星球企业版功能、独立部署及渠道接入方案，欢迎咨询产品演示。</p>
+            </a>
+            <ul class="planet-news-items" aria-label="相关官方资讯">
+              <li><a href="#homeBanner"><span class="planet-news-topic">产品</span><span class="planet-news-item-title">起源星球产品介绍</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+              <li><a href="news-announcements.html"><span class="planet-news-topic">资讯</span><span class="planet-news-item-title">起源节点官方动态</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+              <li><a href="contact.html"><span class="planet-news-topic">咨询</span><span class="planet-news-item-title">企业版方案与咨询</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="planet-news-card">
+          <div class="planet-news-cover planet-news-cover-guide">
+            <div class="planet-news-cover-copy">
+              <span class="planet-news-cover-kicker" lang="en">PRODUCT GUIDE</span>
+              <h3>产品指南</h3>
+              <span class="planet-news-cover-rule" aria-hidden="true"></span>
+              <span class="planet-news-cover-caption">部署与接入</span>
+            </div>
+          </div>
+          <div class="planet-news-body">
+            <a class="planet-news-feature" href="news-deployment.html">
+              <div class="planet-news-meta"><span class="planet-news-kind">产品指南</span></div>
+              <h4>独立部署与多端接入</h4>
+              <p>了解企业独立部署、PC/H5/小程序覆盖及货源渠道运营能力。</p>
+            </a>
+            <ul class="planet-news-items" aria-label="相关产品指南">
+              <li><a href="#deploymentSection"><span class="planet-news-topic">部署</span><span class="planet-news-item-title">部署与渠道生态</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+              <li><a href="#businessScenes"><span class="planet-news-topic">业务</span><span class="planet-news-item-title">代充放单与卡券交易场景</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+              <li><a href="#aiMarketingSection"><span class="planet-news-topic">运营</span><span class="planet-news-item-title">企业级运营管理功能</span><time class="planet-news-item-date" datetime="2026-12-27" title="本页资料整理日期" aria-label="资料更新日期：2026年12月27日">12-27</time></a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="planet-news-more"><a href="news.html">查看全部资讯 <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="cta-banner" id="productPrice" aria-labelledby="enterpriseConsultTitle">
+    <div class="wrapper cta-banner-inner">
+      <div class="planet-consult-copy">
+        <span class="planet-consult-kicker">ORIGIN PLANET · 企业版</span>
+        <h2 class="cta-banner-title" id="enterpriseConsultTitle">开启企业数字交易新体验</h2>
+        <p class="planet-consult-desc">了解企业版功能、独立部署与渠道接入方案。</p>
+      </div>
+      <div class="planet-consult-actions">
+        <a class="cta-white-btn" href="contact.html">咨询企业版</a>
+        <a class="planet-consult-secondary" href="#deploymentSection">了解部署方案 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+<!-- SHARED:footer:START -->
+  <footer class="wm-footer" id="footer" aria-label="起源星球页脚">
+    <div class="wrapper wm-footer-inner">
+      <div class="planet-footer-main">
+        <div class="planet-footer-brand">
+          <a class="planet-footer-logo" href="index.html#homeBanner" aria-label="起源星球 ORIGIN PLANET 首页">
+            <img src="origin-planet-brand-logo.png" alt="" width="512" height="414" />
+            <span class="planet-footer-wordmark"><strong>起源星球</strong><small lang="en">ORIGIN PLANET</small></span>
+          </a>
+          <p class="planet-footer-tagline">企业级数字交易管理系统</p>
+          <p class="planet-footer-intro">面向企业的数字交易运营，集中管理代充放单、餐饮代下与虚拟卡券相关业务。</p>
+          <p class="planet-footer-origin">ORIGINODE · 起源节点</p>
+        </div>
+        <nav class="planet-footer-group" aria-label="产品与业务">
+          <h3>产品与业务</h3>
+          <ul>
+            <li><a href="features.html">产品功能</a></li>
+            <li><a href="features.html#businessFeatures">业务场景</a></li>
+            <li><a href="index.html#deploymentSection">部署与渠道生态</a></li>
+          </ul>
+        </nav>
+        <nav class="planet-footer-group" aria-label="企业服务">
+          <h3>企业服务</h3>
+          <ul>
+            <li><a href="index.html#aiMarketingSection">运营管理</a></li>
+            <li><a href="pricing.html">套餐价格</a></li>
+            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="https://b.originode.cn/m/" target="_blank" rel="noopener noreferrer">产品演示</a></li>
+          </ul>
+        </nav>
+        <nav class="planet-footer-group" aria-label="资讯与品牌">
+          <h3>资讯与品牌</h3>
+          <ul>
+            <li><a href="news.html">最新动态</a></li>
+            <li><a href="about.html">关于我们</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav class="planet-footer-friends" aria-labelledby="footerFriendsTitle">
+        <h3 id="footerFriendsTitle">友情链接</h3>
+        <ul>
+          <li><a href="https://originode.cn/" target="_blank" rel="noopener noreferrer">起源节点官网</a></li>
+          <li><a href="https://b.originode.cn/m/" target="_blank" rel="noopener noreferrer">起源星球产品演示</a></li>
+          <li><a href="news.html">官方资讯</a></li>
+        </ul>
+      </nav>
+      <div class="planet-footer-legal">
+        <p class="planet-footer-copyright">Copyright © 广州起源节点科技有限公司 · ORIGINODE 起源节点</p>
+        <a class="planet-footer-return" href="#pageTop">返回顶部 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+<!-- SHARED:footer:END -->
+  <script src="site-shell.js" data-region="footer"></script>
+
+  <script>
+    (() => {
+      const DURATION = 5000;
+      const banner = document.getElementById("homeBanner");
+      const slides = Array.from(document.querySelectorAll(".swiper-slide"));
+      const pagination = document.getElementById("bannerPagination");
+      let activeIndex = 0, prevIndex = -1, elapsed = 0, paused = false, lastTime = performance.now();
+      const fills = slides.map((_, idx) => {
+        const item = document.createElement("div");
+        item.className = "banner-pagination-item";
+        item.innerHTML = `<li class="banner-pagination-track"><div class="banner-pagination-fill"></div></li>`;
+        item.addEventListener("click", () => goTo(idx));
+        pagination.appendChild(item);
+        return item.querySelector(".banner-pagination-fill");
+      });
+      function renderSlides() {
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle("swiper-slide-active", idx === activeIndex);
+          slide.classList.toggle("swiper-slide-prev", idx === prevIndex && idx !== activeIndex);
+        });
+      }
+      function goTo(index) {
+        const nextIndex = (index + slides.length) % slides.length;
+        if (nextIndex === activeIndex) { elapsed = 0; fills[activeIndex].style.width = "0%"; return; }
+        prevIndex = activeIndex; activeIndex = nextIndex; elapsed = 0;
+        fills.forEach((fill) => { fill.style.width = "0%"; });
+        renderSlides();
+      }
+      banner.addEventListener("mouseenter", () => { paused = true; });
+      banner.addEventListener("mouseleave", () => { paused = false; lastTime = performance.now(); });
+      function loop(now) {
+        const delta = now - lastTime; lastTime = now;
+        if (!paused) {
+          elapsed += delta;
+          fills[activeIndex].style.width = `${Math.min(100, (elapsed / DURATION) * 100).toFixed(4)}%`;
+          if (elapsed >= DURATION) goTo(activeIndex + 1);
+        }
+        requestAnimationFrame(loop);
+      }
+      renderSlides();
+      requestAnimationFrame(loop);
+    })();
+
+</script>
+</body>
+</html>
