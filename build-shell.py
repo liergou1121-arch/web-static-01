@@ -33,6 +33,9 @@ logic = r"""(() => {
         target.dataset.configured = "true";
       }
     }
+    menu.addEventListener("toggle", () => {
+      if (menu.open) { const product = document.querySelector("[data-product-menu]"); if (product) product.open = false; }
+    });
     menu.addEventListener("pointerenter", event => {
       if (event.pointerType === "mouse") menu.open = true;
     });
@@ -54,14 +57,45 @@ logic = r"""(() => {
       if (menu.isConnected && !menu.contains(event.target)) menu.open = false;
     });
   };
-  document.addEventListener("DOMContentLoaded", () => { applyCurrent(); bindDemo(); }, { once: true });
+  const bindProduct = () => {
+    const menu = document.querySelector("[data-product-menu]");
+    if (!menu || menu.dataset.productBound === "true") return;
+    menu.dataset.productBound = "true";
+    const summary = menu.querySelector("summary");
+    const file = location.pathname.split("/").pop() || "index.html";
+    if (file === "features.html") summary.dataset.current = "true";
+    menu.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") menu.open = true;
+    });
+    menu.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) menu.open = false;
+    });
+    menu.addEventListener("focusin", event => {
+      if (event.target === summary && summary.matches(":focus-visible")) menu.open = true;
+    });
+    menu.addEventListener("focusout", event => {
+      if (!event.relatedTarget || !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menu.open) {
+        event.preventDefault(); summary.focus(); menu.open = false;
+      }
+    });
+    menu.addEventListener("toggle", () => {
+      if (menu.open) { const demo = document.querySelector("[data-demo]"); if (demo) demo.open = false; }
+    });
+    document.addEventListener("pointerdown", event => {
+      if (menu.isConnected && !menu.contains(event.target)) menu.open = false;
+    });
+  };
+  document.addEventListener("DOMContentLoaded", () => { applyCurrent(); bindDemo(); bindProduct(); }, { once: true });
   // On an HTTP server, use the actual HTML fragments directly; fallback stays if unavailable.
   if (/^https?:$/.test(location.protocol)) {
     fetch(key + ".html").then(res => { if (!res.ok) throw new Error("fragment unavailable"); return res.text(); })
       .then(markup => {
         if (markup.trim() === fallback.trim()) return;
         const target = document.querySelector(key === "header" ? ".site-header" : "#footer");
-        if (target) { target.outerHTML = markup; applyCurrent(); bindDemo(); }
+        if (target) { target.outerHTML = markup; applyCurrent(); bindDemo(); bindProduct(); }
       }).catch(() => {});
   }
 })();"""

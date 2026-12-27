@@ -101,19 +101,37 @@
       </div>
       <ul class="nav-menu">
         <li class="nav-item"><a href="index.html#homeBanner">首页</a></li>
-        <li class="nav-item" tabindex="0">
-          <a href="features.html">产品功能</a>
-          <i class="nav-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M10.3484 5.3637C10.6078 5.1726 10.973 5.2279 11.1641 5.4873C11.3439 5.7314 11.3055 6.0692 11.0841 6.2675L11.0405 6.3029L7 9.2801L2.9595 6.3029C2.7002 6.1118 2.6448 5.7467 2.8359 5.4873C3.0158 5.2432 3.3499 5.1798 3.6048 5.3325L3.6516 5.3637L7 7.8311L10.3484 5.3637Z"/></svg></i>
-          <div class="popover">
-            <div class="popover-inner">
-              <ul class="popover-col">
-                <a class="popover-link" href="features.html#businessFeatures"><li><img class="popover-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2VmZjZmZiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNzFlZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOSIvPjxlbGxpcHNlIGN4PSIxNiIgY3k9IjE2IiByeD0iMTYiIHJ5PSI1IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzAgMTYgMTYpIi8+PC9nPjwvc3ZnPg==" alt="四大业务场景" /><div><div class="popover-title">四大业务场景</div><div class="popover-desc">代充 / 餐饮 / 卡券交易</div></div></li></a>
-                <a class="popover-link" href="index.html#aiMarketingSection"><li><img class="popover-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2VmZjZmZiIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNzFlZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI0IiByeD0iMyIvPjxwYXRoIGQ9Ik0xMSAxMWgxME0xMSAxNmgxME0xMSAyMWg3Ii8+PC9nPjwvc3ZnPg==" alt="企业级运营管理" /><div><div class="popover-title">企业级运营管理</div><div class="popover-desc">接单、库存、结算与风控</div></div></li></a>
-                <li><a class="popover-link" href="features.html#operationsFeatures"><div><div class="popover-title">运营功能详解</div><div class="popover-desc">接单、库存、结算及风控</div></div></a></li>
-                <li><a class="popover-link" href="features.html#deploymentFeatures"><div><div class="popover-title">部署与渠道接入</div><div class="popover-desc">独立部署与多端覆盖</div></div></a></li>
-              </ul>
+        <li class="nav-item product-menu-item">
+          <details class="product-menu" data-product-menu>
+            <summary class="product-menu-trigger" aria-controls="productFeaturesPanel">产品功能 <span class="product-menu-arrow" aria-hidden="true"></span></summary>
+            <div class="product-panel-wrap" id="productFeaturesPanel">
+              <nav class="product-panel" aria-label="产品功能分类">
+                <div class="product-panel-heading">
+                  <a href="features.html">产品功能总览</a>
+                  <a class="product-panel-all" href="features.html">查看全部 →</a>
+                </div>
+                <div class="product-panel-body">
+                  <section class="product-panel-group">
+                    <h3><a href="features.html#businessFeatures">四大业务场景</a></h3>
+                    <ul class="product-panel-grid">
+                      <li><a href="features.html#rechargeFeature"><span>代充放单</span><small>代充任务与订单</small></a></li>
+                      <li><a href="features.html#diningFeature"><span>餐饮代下</span><small>餐饮订单管理</small></a></li>
+                      <li><a href="features.html#consignmentFeature"><span>卡券寄售</span><small>货源与卡券寄售</small></a></li>
+                      <li><a href="features.html#recyclingFeature"><span>卡券回收</span><small>卡券回收业务</small></a></li>
+                    </ul>
+                  </section>
+                  <section class="product-panel-group product-panel-support">
+                    <h3>企业管理与部署</h3>
+                    <ul class="product-panel-grid">
+                      <li><a href="index.html#aiMarketingSection"><span>企业级运营管理</span><small>订单库存与资金</small></a></li>
+                      <li><a href="features.html#operationsFeatures"><span>运营功能详解</span><small>接单履约与风控</small></a></li>
+                      <li><a href="features.html#deploymentFeatures"><span>部署与渠道接入</span><small>独立部署与多端</small></a></li>
+                    </ul>
+                  </section>
+                </div>
+              </nav>
             </div>
-          </div>
+          </details>
         </li>
         <li class="nav-item"><a href="pricing.html">套餐价格</a></li>
         <li class="nav-item"><a href="contact.html">联系我们</a></li>
