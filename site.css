@@ -1412,3 +1412,43 @@
  .mobile-nav-ready #header_entry .site-nav-content{padding-left:16px;padding-right:16px}
 }
 @media(prefers-reduced-motion:reduce){#header_entry .site-nav-content,#header_entry .mobile-nav-backdrop{transition:none!important}}
+
+/* Mobile-only refinements based on the live phone screenshot. */
+@media(max-width:900px){
+ .mobile-nav-ready #header_entry .site-nav-content{width:min(360px,calc(100vw - 32px));padding:0 20px calc(24px + env(safe-area-inset-bottom,0px))}
+ .mobile-nav-ready #header_entry .mobile-nav-heading{min-height:70px;font-size:16px}
+ .mobile-nav-ready #header_entry .mobile-nav-label{display:flex;align-items:center;gap:10px}
+ .mobile-nav-ready #header_entry .mobile-nav-label img{width:32px;height:auto;object-fit:contain;flex:none}
+ .mobile-nav-ready #header_entry .mobile-nav-close{border:0;background:transparent;color:#33465d}
+ .mobile-nav-ready #header_entry .mobile-nav-toggle{border:0;background:transparent}
+ .mobile-nav-ready #header_entry .nav-menu{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:none;justify-self:stretch;gap:0;padding:8px 0}
+ .mobile-nav-ready #header_entry .nav-item{width:100%;min-height:50px;border-bottom:1px solid #ebeff4}
+ .mobile-nav-ready #header_entry .nav-item>a,.mobile-nav-ready #header_entry .product-menu-link{min-height:50px;padding:0 4px;font-size:16px;font-weight:400}
+ .mobile-nav-ready #header_entry .product-menu-toggle{background:transparent;align-items:center;justify-content:center;height:44px;border:0}
+ .mobile-nav-ready #header_entry .nav-right{width:100%;max-width:none;justify-self:stretch;align-self:stretch;margin-top:14px;gap:10px}
+ .mobile-nav-ready #header_entry .demo-menu,.mobile-nav-ready #header_entry .reg-btn{width:100%;max-width:none}
+ .mobile-nav-ready #header_entry .demo-menu>summary,.mobile-nav-ready #header_entry .reg-btn{min-height:44px;font-size:15px;font-weight:400}
+ #homeBanner{--hero-mobile-visual-width:min(var(--hero-frame-width),460px);--hero-art-height:calc(var(--hero-mobile-visual-width)*.58);--hero-copy-height:190px;--hero-stage-height:calc(var(--hero-copy-height) + var(--hero-art-height) + 28px);--quick-entry-height:112px}
+ #homeBanner .banner-copy{height:var(--hero-copy-height);flex:0 0 var(--hero-copy-height);padding-top:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+ #homeBanner .banner-copy :is(h1,h2){font-size:clamp(28px,7vw,34px);line-height:1.25;font-weight:400;margin-bottom:10px}
+ #homeBanner .banner-copy h3{font-size:14px;line-height:1.65;margin-bottom:14px;max-width:590px}
+ #homeBanner .banner-copy .primaryBtn{min-width:124px;height:39px;padding:0 20px;font-size:14px}
+ #homeBanner .banner-img-wrap{width:var(--hero-mobile-visual-width);height:var(--hero-art-height);flex:0 0 var(--hero-art-height);align-self:center}
+ #homeBanner .Home_bannerImage__xhZle,#homeBanner .channel-logo-layer{inset:auto;top:50%;left:calc(50% - var(--hero-art-height)*.635);width:calc(var(--hero-art-height)*3);height:var(--hero-art-height);transform:translate(-50%,-50%)}
+ #homeBanner .Home_bannerImage__xhZle{object-fit:contain;object-position:center}
+ #homeBanner .banner-pagination{left:50%;transform:translateX(-50%);bottom:calc(var(--hero-notice-height) + 4px)}
+ #homeBanner .banner-pagination-track{width:26px;margin-right:7px}
+ #cases.notice-bar{--quick-entry-height:112px}
+ #cases .notice-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0}
+ #cases .notice-item{gap:8px;padding:0 4px;justify-content:center;align-items:center}
+ #cases .notice-item:nth-child(-n+2){border-bottom:1px solid rgba(103,136,178,.15)}
+ #cases .notice-item:nth-child(odd)::after{display:block;top:22%;height:56%}
+ #cases .notice-item:nth-child(even)::after{display:none}
+ #cases .notice-icon{width:30px;height:30px;flex-basis:30px}
+ #cases .notice-link{font-size:14px;line-height:1.5;white-space:nowrap}
+ #cases .quick-entry-description{display:none}
+}
+@media(max-width:420px){
+ .mobile-nav-ready #header_entry .site-nav-content{padding-left:16px;padding-right:16px}
+}
+@media(max-width:350px){#homeBanner{--hero-copy-height:210px}}
