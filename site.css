@@ -1300,3 +1300,12 @@
 .site-subpage .branded-subhero-art img{display:block;position:relative;width:auto;max-width:100%;height:clamp(190px,17vw,246px);object-fit:contain}
 @media(max-width:1000px){.site-subpage .branded-subhero-inner{grid-template-columns:minmax(0,1fr) minmax(220px,.6fr);gap:24px}}
 @media(max-width:850px){.site-subpage .branded-subhero{min-height:0;padding:40px 0 48px}.site-subpage .branded-subhero-inner{grid-template-columns:1fr}.site-subpage .branded-subhero-art{display:none}}
+
+/* Second carousel only: logo layer shares the exact rendered 3:1 image rectangle. */
+#homeBanner .channel-logo-layer{position:absolute;display:block;top:50%;left:50%;width:100%;aspect-ratio:3/1;transform:translate(-50%,-50%);pointer-events:none}
+#homeBanner .channel-logo-position{position:absolute;display:flex;align-items:center;justify-content:center;left:var(--logo-x);top:var(--logo-y);width:var(--logo-width);aspect-ratio:1/1;transform:translate(-50%,-50%)}
+#homeBanner .channel-logo-position img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+@media(min-width:901px){#homeBanner .channel-logo-layer{width:min(114%,calc(var(--hero-stage-height) * 3))}}
+
+#homeBanner .channel-logo-position.channel-logo-fill{border-radius:50%;overflow:hidden}
+#homeBanner .channel-logo-fill img{mix-blend-mode:normal}
