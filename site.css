@@ -1254,3 +1254,20 @@
 @media(max-width:850px){.site-subpage.contact-page .contact-hero{min-height:0;padding:40px 0 48px}.contact-page .contact-hero-inner{grid-template-columns:1fr}.contact-page .contact-hero-art{display:none}.contact-page .contact-hub{grid-template-columns:1fr}.contact-page .contact-hub-info{border-right:0;border-bottom:1px solid #e2eaf3}.contact-page .contact-hub-section,.contact-page .contact-social-directory{padding:45px 0 53px}.contact-page .contact-social-directory{padding-top:0}.contact-page .contact-social-row{grid-template-columns:minmax(150px,.8fr) minmax(0,1.4fr);padding:20px 21px;gap:16px}.contact-page .contact-social-row dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.contact-page .contact-section-heading h2{font-size:28px}.contact-page .contact-hub-info,.contact-page .contact-hub-qr,.contact-page .contact-hub-notes{padding:24px 20px}.contact-page .contact-email-line a{font-size:20px}.contact-page .contact-qr-pair{gap:13px}.contact-page .contact-qr-frame{padding:10px}.contact-page .contact-topic-list{grid-template-columns:1fr}.contact-page .contact-social-row{grid-template-columns:1fr;gap:14px}.contact-page .contact-social-row dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.contact-page .contact-qr-pair{grid-template-columns:1fr;gap:25px}}
+
+/* Social platform entry layout: one horizontal row with icon above account. */
+.contact-page .contact-social-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dce6f2;border-radius:4px;background:#fff}
+.contact-page .contact-social-entry{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:28px 14px 25px;text-align:center;border-right:1px solid #e5ecf4}
+.contact-page .contact-social-entry:last-child{border-right:0}
+.contact-page .contact-social-entry .contact-social-icon{width:56px;height:56px;flex:none;margin-bottom:7px}
+.contact-page .contact-social-account{font-size:16px;line-height:24px;color:#49637e;font-weight:400;overflow-wrap:anywhere}
+.contact-page a.contact-social-account{color:var(--primary)}
+.contact-page a.contact-social-account:hover{text-decoration:underline;text-underline-offset:4px}
+.contact-page .contact-social-label{font-size:13px;line-height:19px;color:#72849a}
+.contact-page .contact-social-qr-note{font-size:11px;line-height:17px;color:#8996a5}
+@media(max-width:700px){
+ .contact-page .contact-social-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-page .contact-social-entry{padding:23px 12px}
+ .contact-page .contact-social-entry:nth-child(2n){border-right:0}
+ .contact-page .contact-social-entry:nth-child(-n+2){border-bottom:1px solid #e5ecf4}
+}

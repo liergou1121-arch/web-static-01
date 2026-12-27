@@ -231,23 +231,28 @@
   <section class="contact-social-directory" aria-labelledby="contactSocialTitle">
     <div class="wrapper">
       <div class="contact-section-heading"><p class="sub-kicker">SOCIAL MEDIA</p><h2 id="contactSocialTitle">关注我们</h2><p>社交媒体与微信公众号</p></div>
-      <div class="contact-social-list">
-        <article class="contact-social-row" data-social-platform="douyin">
-        <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M19 5v15a6 6 0 1 1-6-6M19 5c0 5 3 8 8 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>抖音</h3></div>
-        <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div></dl>
-      </article>
-        <article class="contact-social-row" data-social-platform="bilibili">
-        <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M10 4l5 6m7-6l-5 6M7 11h18a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19l3-1m9 1l-3-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h3>哔哩哔哩（B站）</h3></div>
-        <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div></dl>
-      </article>
-        <article class="contact-social-row" data-social-platform="x">
-        <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M5 5h7l15 22h-7L5 5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M26 5 7 27" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><h3>X</h3></div>
-        <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div></dl>
-      </article>
-        <article class="contact-social-row" data-social-platform="wechat-official">
-        <div class="contact-social-top"><span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M3 13c0-5 4-8 10-8s10 3 10 8-4 8-10 8H9l-5 3 1-5a7 7 0 0 1-2-6Z" stroke="currentColor" stroke-width="2"/><path d="M21 17c5 0 8 3 8 6s-3 6-8 6l-4-2h-2m-6-14h3m4 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h3>微信公众号</h3></div>
-        <dl><div><dt>账号名称</dt><dd data-social-account>账号待补充</dd></div><div><dt>主页地址</dt><dd data-social-url>主页待配置</dd></div><div><dt>公众号二维码</dt><dd data-social-qr>二维码待提供</dd></div></dl>
-      </article>
+      <div class="contact-social-list" aria-label="社交媒体账号">
+        <!-- 填入真实账号后，将 data-social-account 元素换为带 href、target="_blank"、rel="noopener noreferrer" 的链接；没有真实主页时保持普通文本。 -->
+        <article class="contact-social-entry" data-social-platform="douyin" data-social-url="">
+          <span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M19 5v15a6 6 0 1 1-6-6M19 5c0 5 3 8 8 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="contact-social-account" data-social-account>账号待提供</span>
+          <span class="contact-social-label">抖音</span>
+        </article>
+        <article class="contact-social-entry" data-social-platform="bilibili" data-social-url="">
+          <span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M10 4l5 6m7-6l-5 6M7 11h18a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 19l3-1m9 1l-3-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span class="contact-social-account" data-social-account>账号待提供</span>
+          <span class="contact-social-label">哔哩哔哩（B站）</span>
+        </article>
+        <article class="contact-social-entry" data-social-platform="x" data-social-url="">
+          <span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M5 5h7l15 22h-7L5 5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M26 5 7 27" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span>
+          <span class="contact-social-account" data-social-account>账号待提供</span>
+          <span class="contact-social-label">X</span>
+        </article>
+        <article class="contact-social-entry" data-social-platform="wechat-official" data-social-url="">
+          <span class="contact-social-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" width="28" height="28"><path d="M3 13c0-5 4-8 10-8s10 3 10 8-4 8-10 8H9l-5 3 1-5a7 7 0 0 1-2-6Z" stroke="currentColor" stroke-width="2"/><path d="M21 17c5 0 8 3 8 6s-3 6-8 6l-4-2h-2m-6-14h3m4 0h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="contact-social-account" data-social-account>账号待提供</span>
+          <span class="contact-social-label">微信公众号</span> <span class="contact-social-qr-note">公众号二维码待提供</span>
+        </article>
       </div>
     </div>
   </section>
