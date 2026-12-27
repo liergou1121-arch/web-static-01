@@ -1339,3 +1339,24 @@
  #cases .notice-item::after{display:none}
  #cases .notice-icon{width:36px;height:36px;flex-basis:36px}
 }
+
+/* Extend the original artwork's edge tones into each independently fading slide. */
+#homeBanner{background:#D9E6FD}
+#homeBanner .swiper-slide[data-index="0"] .slide-canvas{
+ background:linear-gradient(180deg,rgba(255,255,255,.015),transparent 51%,rgba(117,163,233,.05) 100%),linear-gradient(90deg,#DDE9FD 0%,#DDE9FD 18%,#D8E6FD 56%,#D0E1FD 85%,#CDE0FC 100%);
+}
+#homeBanner .swiper-slide[data-index="1"] .slide-canvas{
+ background:linear-gradient(90deg,transparent 0%,rgba(190,211,252,.12) 55%,rgba(190,211,252,.53) 100%),linear-gradient(180deg,#DDE8FD 0%,#DDE8FD 17%,#D8E5FD 46%,#D2E0FD 76%,#CDDDFD 100%);
+}
+@media(min-width:901px){
+ #homeBanner{--hero-visible-image-width:min(calc(var(--hero-frame-width) * 1.14),calc(var(--hero-stage-height) * 3))}
+ #homeBanner .swiper-slide[data-index="0"]{--hero-art-shift:clamp(0px,calc(var(--hero-frame-width)*.5 - var(--hero-visible-image-width)*.418 - 15px),28px)}
+ #homeBanner .swiper-slide[data-index="1"]{--hero-art-shift:clamp(0px,calc(var(--hero-frame-width)*.5 - var(--hero-visible-image-width)*.399 - 22px),56px)}
+ #homeBanner .Home_bannerImage__xhZle,#homeBanner .channel-logo-layer{left:calc(50% + var(--hero-art-shift,0px))}
+ #homeBanner .banner-img-wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 99%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 99%,transparent)}
+ #homeBanner .Home_bannerImage__xhZle{-webkit-mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}
+}
+@media(max-width:900px){
+ #homeBanner .Home_bannerImage__xhZle{-webkit-mask-image:linear-gradient(180deg,transparent,#000 4%,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent,#000 4%,#000 94%,transparent)}
+ #homeBanner .banner-img-wrap{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+}
